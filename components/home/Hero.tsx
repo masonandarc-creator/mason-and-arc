@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { useLocale } from "@/components/i18n/LocaleProvider";
@@ -79,6 +80,9 @@ export default function Hero({ imageUrl = "/images/hero.png" }: { imageUrl?: str
           <span className="block">{copy.heroBuild}</span>
           <span className="block">{copy.heroExperience}</span>
         </h1>
+        <Link href="#selected-work" className="mt-6 inline-flex min-h-11 items-center gap-4 border-b border-white/60 pb-1 text-xs font-normal tracking-wide transition-opacity hover:opacity-70">
+          {locale === "ar" ? "اكتشف أعمالنا" : locale === "it" ? "Scopri i nostri progetti" : "Discover our work"} <span aria-hidden="true">↗</span>
+        </Link>
       </div>
       <style jsx>{`
         .hero-image-reveal {

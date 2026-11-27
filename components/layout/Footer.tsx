@@ -7,7 +7,30 @@ import SecondaryLogo from "@/components/shared/SecondaryLogo";
 
 export default function Footer() {
   const { locale, copy } = useLocale();
-  const isContactPage = usePathname() === "/contact";
+  const pathname = usePathname();
+  const isContactPage = pathname === "/contact";
+  const isHomePage = pathname === "/";
+  if (isHomePage) return (
+    <footer className="bg-[#f8f7f4] px-6 py-7 text-neutral-900 sm:px-8 md:px-10 md:py-9 lg:px-16">
+      <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-5">
+        <Link href="/" aria-label="Mason & Arc" className="block h-9 w-9 shrink-0 transition-opacity hover:opacity-60">
+          <SecondaryLogo className="h-full w-full text-neutral-900" />
+        </Link>
+        <nav aria-label={copy.navigate} className="flex flex-wrap items-center gap-x-5 gap-y-3 text-xs font-normal text-neutral-600">
+          <Link href="/projects" className="hover:opacity-60">{copy.projects}</Link>
+          <Link href="/services" className="hover:opacity-60">{copy.services}</Link>
+          <Link href="/about" className="hover:opacity-60">{copy.about}</Link>
+          <Link href="/contact" className="hover:opacity-60">{copy.contact}</Link>
+          <a href="https://www.instagram.com/masonandarc/" target="_blank" rel="noopener noreferrer" className="hover:opacity-60">Instagram ↗</a>
+          <Link href="/app/login" className="hover:opacity-60">{copy.clientPortal} ↗</Link>
+        </nav>
+      </div>
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-neutral-300 pt-4 text-[11px] font-normal leading-5 tracking-[-0.01em] text-neutral-500">
+        <p dir="ltr">© 2026{" "}<Link href="/" className="font-normal text-inherit">Mason&Arc</Link>{" "}<span lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>{copy.rights}</span></p>
+        <Link href="/privacy" className="hover:opacity-60">{copy.privacy}</Link>
+      </div>
+    </footer>
+  );
   return (
     <footer className="bg-[#f8f7f4] text-neutral-900">
       <div className="px-6 pb-6 pt-12 sm:px-8 md:px-10 md:pb-7 md:pt-16 lg:px-16">
