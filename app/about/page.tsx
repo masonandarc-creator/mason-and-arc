@@ -1,7 +1,13 @@
 "use client";
 
+import { useRef } from "react";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import LetsCreateCTA from "@/components/shared/LetsCreateCTA";
 import { useLocale } from "@/components/i18n/LocaleProvider";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const content = {
   en: {
@@ -60,37 +66,90 @@ const content = {
 export default function AboutPage() {
   const { locale } = useLocale();
   const copy = content[locale];
+  const pageRef = useRef<HTMLElement>(null);
+
+  useGSAP(() => {
+    if (!pageRef.current) return;
+
+    const mm = gsap.matchMedia();
+    const root = pageRef.current;
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const ease = "power3.out";
+      const hero = root.querySelector("[data-about-hero]");
+      const reveal = (el: Element, delay = 0) => {
+        gsap.fromTo(el, { y: 20, opacity: 0 }, {
+          y: 0, opacity: 1, duration: 0.8, delay, ease,
+          clearProps: "transform,opacity",
+          scrollTrigger: { trigger: el, start: "top 88%", once: true },
+        });
+      };
+
+      if (hero) {
+        const tl = gsap.timeline({ defaults: { ease } });
+        tl.fromTo(hero.querySelector("[data-about-line]"), { scaleX: 0 }, { scaleX: 1, duration: 0.85, clearProps: "transform" }, 0)
+          .fromTo(hero.querySelector("[data-about-label]"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.55, clearProps: "transform,opacity" }, 0.12)
+          .fromTo(hero.querySelectorAll("[data-about-hero-line]"), { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.95, stagger: 0.14, clearProps: "transform,opacity" }, 0.16)
+          .fromTo(hero.querySelector("[data-about-intro]"), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.75, clearProps: "transform,opacity" }, 0.52);
+      }
+
+      root.querySelectorAll("[data-about-section]").forEach((section) => {
+        const line = section.querySelector("[data-about-line]");
+        if (line) gsap.fromTo(line, { scaleX: 0 }, {
+          scaleX: 1, duration: 0.85, ease, clearProps: "transform",
+          scrollTrigger: { trigger: section, start: "top 85%", once: true },
+        });
+        section.querySelectorAll("[data-about-reveal]").forEach((el) => reveal(el));
+      });
+
+      root.querySelectorAll("[data-about-milestone]").forEach((row) => {
+        const items = row.querySelectorAll("[data-about-row-part]");
+        const line = row.querySelector("[data-about-row-line]");
+        const tl = gsap.timeline({
+          scrollTrigger: { trigger: row, start: "top 88%", once: true },
+          defaults: { ease },
+        });
+        tl.fromTo(items, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.72, stagger: 0.1, clearProps: "transform,opacity" }, 0);
+        if (line) tl.fromTo(line, { scaleX: 0 }, { scaleX: 1, duration: 0.8, clearProps: "transform" }, 0.08);
+      });
+    });
+    return () => mm.revert();
+  }, { scope: pageRef });
+
+  const lineOrigin = locale === "ar" ? "origin-right" : "origin-left";
 
   return (
-    <main className="bg-[#f8f7f4] text-neutral-900">
-      <section className="px-6 pb-24 pt-36 sm:px-8 md:px-10 md:pb-36 md:pt-44 lg:px-16">
-        <div className="grid gap-10 border-t border-neutral-300 pt-7 lg:grid-cols-[.35fr_1.65fr]">
-          <p className="text-[9px] uppercase tracking-[.3em] text-neutral-500">{copy.eyebrow}</p>
+    <main ref={pageRef} className="bg-[#f8f7f4] text-neutral-900">
+      <section data-about-hero className="px-6 pb-24 pt-36 sm:px-8 md:px-10 md:pb-36 md:pt-44 lg:px-16">
+        <div className="relative grid gap-10 border-t border-transparent pt-7 lg:grid-cols-[.35fr_1.65fr]">
+          <span aria-hidden="true" data-about-line className={`pointer-events-none absolute -top-px inset-x-0 h-px bg-neutral-300 ${lineOrigin}`} />
+          <p data-about-label className="text-[9px] uppercase tracking-[.3em] text-neutral-500">{copy.eyebrow}</p>
           <div>
             <h1 className="max-w-6xl text-[clamp(3.8rem,9vw,9rem)] font-light leading-[.91] tracking-[-.055em]">
-              <span className="block">{copy.hero1}</span>
-              <span className="block">{copy.hero2}</span>
+              <span data-about-hero-line className="block">{copy.hero1}</span>
+              <span data-about-hero-line className="block">{copy.hero2}</span>
             </h1>
-            <p className="mt-12 max-w-2xl text-base font-light leading-8 text-neutral-600 md:mt-16 md:text-lg">
+            <p data-about-intro className="mt-12 max-w-2xl text-base font-light leading-8 text-neutral-600 md:mt-16 md:text-lg">
               {copy.intro}
             </p>
           </div>
         </div>
       </section>
 
-      <section className="px-6 py-20 sm:px-8 md:px-10 md:py-28 lg:px-16">
-        <div className="grid gap-10 border-t border-neutral-300 pt-7 lg:grid-cols-[.35fr_1.65fr]">
-          <p className="text-[9px] uppercase tracking-[.3em] text-neutral-500">{copy.storyLabel}</p>
+      <section data-about-section className="px-6 py-20 sm:px-8 md:px-10 md:py-28 lg:px-16">
+        <div className="relative grid gap-10 border-t border-transparent pt-7 lg:grid-cols-[.35fr_1.65fr]">
+          <span aria-hidden="true" data-about-line className={`pointer-events-none absolute -top-px inset-x-0 h-px bg-neutral-300 ${lineOrigin}`} />
+          <p data-about-reveal className="text-[9px] uppercase tracking-[.3em] text-neutral-500">{copy.storyLabel}</p>
           <div>
-            <h2 className="max-w-5xl text-[clamp(2.8rem,6vw,6rem)] font-light leading-[.96] tracking-[-.05em]">
+            <h2 data-about-reveal className="max-w-5xl text-[clamp(2.8rem,6vw,6rem)] font-light leading-[.96] tracking-[-.05em]">
               {copy.storyTitle}
             </h2>
-            <p className="mt-9 max-w-2xl text-base font-light leading-8 text-neutral-600">{copy.story}</p>
+            <p data-about-reveal className="mt-9 max-w-2xl text-base font-light leading-8 text-neutral-600">{copy.story}</p>
             <div className="mt-14 grid gap-0 border-t border-neutral-300 md:mt-20">
               {copy.timeline.map((item) => (
-                <div key={item.year} className="grid grid-cols-[85px_minmax(0,1fr)] gap-x-5 gap-y-3 border-b border-neutral-300 py-7 sm:grid-cols-[110px_minmax(0,1fr)] md:gap-x-8 md:py-9">
-                  <span className="text-xl font-light tracking-[-.03em] text-[#4F6B7A] md:text-2xl" dir={locale === "ar" ? "rtl" : "ltr"}>{item.year}</span>
-                  <div className="min-w-0">
+                <div key={item.year} data-about-milestone className="relative grid grid-cols-[85px_minmax(0,1fr)] gap-x-5 gap-y-3 border-b border-transparent py-7 sm:grid-cols-[110px_minmax(0,1fr)] md:gap-x-8 md:py-9">
+                  <span aria-hidden="true" data-about-row-line className={`pointer-events-none absolute -bottom-px inset-x-0 h-px bg-neutral-300 ${lineOrigin}`} />
+                  <span data-about-row-part className="text-xl font-light tracking-[-.03em] text-[#4F6B7A] md:text-2xl" dir={locale === "ar" ? "rtl" : "ltr"}>{item.year}</span>
+                  <div data-about-row-part className="min-w-0">
                     <h3 className="text-lg font-light leading-snug text-neutral-800 md:text-2xl">{item.title}</h3>
                     <p className="mt-3 max-w-2xl text-sm font-light leading-7 text-neutral-500 md:text-base md:leading-8">{item.description}</p>
                   </div>
@@ -101,14 +160,15 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="px-6 py-20 sm:px-8 md:px-10 md:py-28 lg:px-16">
-        <div className="grid gap-10 border-t border-neutral-300 pt-7 lg:grid-cols-[.35fr_1.65fr]">
-          <p className="text-[9px] uppercase tracking-[.3em] text-neutral-500">{copy.approachLabel}</p>
+      <section data-about-section className="px-6 py-20 sm:px-8 md:px-10 md:py-28 lg:px-16">
+        <div className="relative grid gap-10 border-t border-transparent pt-7 lg:grid-cols-[.35fr_1.65fr]">
+          <span aria-hidden="true" data-about-line className={`pointer-events-none absolute -top-px inset-x-0 h-px bg-neutral-300 ${lineOrigin}`} />
+          <p data-about-reveal className="text-[9px] uppercase tracking-[.3em] text-neutral-500">{copy.approachLabel}</p>
           <div>
-            <h2 className="max-w-5xl text-[clamp(2.8rem,6vw,6rem)] font-light leading-[.96] tracking-[-.05em]">
+            <h2 data-about-reveal className="max-w-5xl text-[clamp(2.8rem,6vw,6rem)] font-light leading-[.96] tracking-[-.05em]">
               {copy.approachTitle}
             </h2>
-            <p className="mt-9 max-w-2xl text-base font-light leading-8 text-neutral-600">{copy.approach}</p>
+            <p data-about-reveal className="mt-9 max-w-2xl text-base font-light leading-8 text-neutral-600">{copy.approach}</p>
           </div>
         </div>
       </section>
