@@ -113,7 +113,7 @@ export default function AboutPage() {
       });
     });
     return () => mm.revert();
-  }, { scope: pageRef });
+  }, { scope: pageRef, dependencies: [locale], revertOnUpdate: true });
 
   const lineOrigin = locale === "ar" ? "origin-right" : "origin-left";
 
