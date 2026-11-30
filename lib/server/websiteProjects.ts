@@ -1,4 +1,5 @@
 import { query } from "@/lib/server/db";
+import { douglasProject } from "@/lib/data/douglasProject";
 import { cityEdgeSections, projects as fallbackProjects } from "@/lib/data/projects";
 
 export type WebsiteLocale = "en" | "ar" | "it";
@@ -83,7 +84,7 @@ async function sectionRows(projectIds: string[]) {
   const grouped = new Map<string, Record<string, unknown>[]>(); for (const row of result.rows) { const key = String(row.project_id); grouped.set(key, [...(grouped.get(key) || []), row]); } return grouped;
 }
 async function hydrate(rows: Record<string, unknown>[], useCanonicalPublicCopy = false) { const grouped = await sectionRows(rows.map((row) => String(row.id))); return rows.map((row) => mapWebsiteProject(row, grouped.get(String(row.id)), useCanonicalPublicCopy)); }
-export async function listPublishedWebsiteProjects() { if (!process.env.DATABASE_URL) return fallbackWebsiteProjects; const result = await query<Record<string, unknown>>(`SELECT ${fields} FROM website_projects WHERE published=true ORDER BY updated_at DESC`); return hydrate(result.rows, true); }
-export async function getPublishedWebsiteProject(slug: string) { if (!process.env.DATABASE_URL) return fallbackWebsiteProjects.find((project) => project.slug === slug) || null; const result = await query<Record<string, unknown>>(`SELECT ${fields} FROM website_projects WHERE slug=$1 AND published=true LIMIT 1`, [slug]); const projects = await hydrate(result.rows, true); return projects[0] || null; }
+export async function listPublishedWebsiteProjects() { if (!process.env.DATABASE_URL) return [...fallbackWebsiteProjects, douglasProject]; const result = await query<Record<string, unknown>>(`SELECT ${fields} FROM website_projects WHERE published=true ORDER BY updated_at DESC`); const projects = await hydrate(result.rows, true); return [...projects.filter((project) => project.slug !== douglasProject.slug), douglasProject]; }
+export async function getPublishedWebsiteProject(slug: string) { if (slug === douglasProject.slug) return douglasProject; if (!process.env.DATABASE_URL) return fallbackWebsiteProjects.find((project) => project.slug === slug) || null; const result = await query<Record<string, unknown>>(`SELECT ${fields} FROM website_projects WHERE slug=$1 AND published=true LIMIT 1`, [slug]); const projects = await hydrate(result.rows, true); return projects[0] || null; }
 export async function listAdminWebsiteProjects() { const result = await query<Record<string, unknown>>(`SELECT ${fields} FROM website_projects ORDER BY updated_at DESC`); return hydrate(result.rows); }
 export async function getAdminWebsiteProject(id: string) { const result = await query<Record<string, unknown>>(`SELECT ${fields} FROM website_projects WHERE id=$1 LIMIT 1`, [id]); const projects = await hydrate(result.rows); return projects[0] || null; }
