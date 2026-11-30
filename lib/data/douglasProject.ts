@@ -8,7 +8,7 @@ export const douglasProject: WebsiteProject = {
   "year": "2023",
   "category": "Luxury Retail · Interior Fit-out",
   "description": "Contemporary retail within Milan’s historic architectural fabric. A reflection of our Italian execution heritage, defined by precision, craftsmanship, and attention to detail.",
-  "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HDVjjdApfFlxvKkHr2XjkIPjln/604add44-416c-452f-af8a-9b36c6a2b53d.webp",
+  "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HDVjjdApfFlxvKkHr2XjkIPjln/a6d7b606-c710-4a76-9557-d3d0183927e9.jpg",
   "gallery": [
     "https://d2ol7oe51mr4n9.cloudfront.net/user_3HDVjjdApfFlxvKkHr2XjkIPjln/e0199e25-dd59-4613-acd5-808c05c0788d.jpg",
     "https://d2ol7oe51mr4n9.cloudfront.net/user_3HDVjjdApfFlxvKkHr2XjkIPjln/2b3026e6-b4f7-4b02-b886-135210164b30.jpg",
