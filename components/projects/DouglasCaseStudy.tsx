@@ -16,7 +16,8 @@ const content = {
     scopeValue: "Complete interior fit-out, partitions, ceilings, flooring, finishes & furniture installation support.",
     timelineValue: "May–September 2023",
     interior: "The completed interiors.", details: "Attention to detail.", execution: "During execution.",
-    captions: ["Retail interior", "Beauty retail floor", "Staircase and finishes", "Flooring and partition works", "On-site installation"],
+    executionIntro: "Execution progress documenting partition works, ceiling systems, MEP coordination, gypsum board installation, and storefront preparation during the Douglas fit-out in Milan.",
+    captions: ["Retail interior", "Beauty retail floor", "Staircase and finishes", "Flooring and partition works", "On-site installation", "Metal stud partition framing", "Suspended ceiling framework", "Retail floor and ceiling works", "Gypsum board joint finishing", "Corridor lining and ceiling works", "Column cladding and service coordination", "Entrance preparation", "Storefront from inside during fit-out"],
   },
   ar: {
     archive: "من أرشيف مشروعاتنا.",
@@ -27,7 +28,8 @@ const content = {
     scopeValue: "تنفيذ التشطيبات الداخلية بالكامل، والقواطع والأسقف والأرضيات والتشطيبات، ودعم تركيب الأثاث.",
     timelineValue: "مايو – سبتمبر 2023",
     interior: "المساحات الداخلية بعد التنفيذ.", details: "الاهتمام بالتفاصيل.", execution: "أثناء التنفيذ.",
-    captions: ["المساحة الداخلية للمحل", "منطقة عرض منتجات التجميل", "السلم والتشطيبات", "أعمال الأرضيات والقواطع", "أعمال التركيب بالموقع"],
+    executionIntro: "توثيق مراحل التنفيذ بالموقع، بما يشمل أعمال القواطع، وأنظمة الأسقف، وتنسيق الأعمال الكهروميكانيكية، وتركيب ألواح الجبس، وتجهيز واجهة المحل من الداخل.",
+    captions: ["المساحة الداخلية للمحل", "منطقة عرض منتجات التجميل", "السلم والتشطيبات", "أعمال الأرضيات والقواطع", "أعمال التركيب بالموقع", "الهيكل المعدني للقواطع", "الهيكل المعدني للأسقف المعلقة", "أعمال الأسقف ومساحة العرض", "معالجة فواصل ألواح الجبس", "أعمال تكسية الممر والأسقف", "تكسية الأعمدة وتنسيق التمديدات", "تجهيز منطقة المدخل", "واجهة المحل من الداخل أثناء التنفيذ"],
   },
   it: {
     archive: "Dal nostro archivio progetti.",
@@ -38,7 +40,8 @@ const content = {
     scopeValue: "Fit-out completo degli interni, partizioni, controsoffitti, pavimenti, finiture e supporto al montaggio degli arredi.",
     timelineValue: "Maggio–settembre 2023",
     interior: "Gli interni completati.", details: "Attenzione ai dettagli.", execution: "Durante i lavori.",
-    captions: ["Interni del negozio", "Area espositiva beauty", "Scala e finiture", "Pavimenti e partizioni", "Posa in cantiere"],
+    executionIntro: "Documentazione delle fasi di realizzazione del negozio Douglas a Milano: partizioni, controsoffitti, coordinamento impiantistico, posa del cartongesso e preparazione della vetrina.",
+    captions: ["Interni del negozio", "Area espositiva beauty", "Scala e finiture", "Pavimenti e partizioni", "Posa in cantiere", "Orditura metallica delle partizioni", "Struttura dei controsoffitti", "Area vendita e lavori a soffitto", "Stuccatura dei giunti del cartongesso", "Rivestimenti del corridoio e controsoffitti", "Rivestimento dei pilastri e coordinamento impiantistico", "Preparazione dell’ingresso", "Vetrina dall’interno durante i lavori"],
   },
 } as const;
 
@@ -47,10 +50,10 @@ export default function DouglasCaseStudy({ project }: { project: WebsiteProject 
   const t = content[locale];
   const translated = projectCopy(project, locale);
   const facts = [[t.location,t.locationValue],[t.sector,t.sectorValue],[t.area,t.areaValue],[t.scope,t.scopeValue],[t.timeline,t.timelineValue]];
-  const renderPhoto = (index: number, square = true) => (
-    <figure className="min-w-0">
+  const renderPhoto = (index: number, ratio = "aspect-square") => (
+    <figure key={project.gallery[index]} className="min-w-0">
       <a href={project.gallery[index]} target="_blank" rel="noopener noreferrer" className="block cursor-zoom-in">
-        <div className={`relative overflow-hidden bg-neutral-200 ${square ? "aspect-square" : "aspect-video"}`}>
+        <div className={`relative overflow-hidden bg-neutral-200 ${ratio}`}>
           <Image src={project.gallery[index]} alt={t.captions[index]} fill unoptimized sizes="(min-width: 768px) 50vw, 100vw" className="object-contain" />
         </div>
       </a>
@@ -88,7 +91,19 @@ export default function DouglasCaseStudy({ project }: { project: WebsiteProject 
       </section>
       <section className="px-6 pb-20 sm:px-8 md:px-10 md:pb-28 lg:px-16">
         <h2 className="border-t border-neutral-300 pt-7 text-[clamp(2rem,4vw,4rem)] font-light tracking-[-.04em]">{t.execution}</h2>
-        <div className="mt-8 grid gap-6 md:grid-cols-2">{renderPhoto(3,false)}{renderPhoto(4,false)}</div>
+        <p className="mt-5 max-w-3xl text-sm leading-7 text-neutral-600 md:text-base">{t.executionIntro}</p>
+        <div className="mt-8 grid items-start gap-x-6 gap-y-10 md:grid-cols-2">
+          {renderPhoto(5,"aspect-[4/3]")}
+          {renderPhoto(6,"aspect-video")}
+          {renderPhoto(7,"aspect-[3/4]")}
+          {renderPhoto(9,"aspect-[3/4]")}
+          {renderPhoto(8,"aspect-video")}
+          {renderPhoto(10,"aspect-[4/3]")}
+          {renderPhoto(11,"aspect-video")}
+          {renderPhoto(12,"aspect-video")}
+          {renderPhoto(3,"aspect-video")}
+          {renderPhoto(4,"aspect-video")}
+        </div>
       </section>
       <LetsCreateCTA variant="project" backToProjects />
     </main>
