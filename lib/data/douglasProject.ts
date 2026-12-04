@@ -3,7 +3,7 @@ import type { WebsiteProject } from "@/lib/server/websiteProjects";
 export const douglasProject: WebsiteProject = {
   "id": "douglas-milan-archive",
   "slug": "douglas-via-torino",
-  "title": "Douglas — Via Torino",
+  "title": "Douglas",
   "location": "Via Torino 36, Milan, Italy",
   "year": "2023",
   "category": "Luxury Retail · Interior Fit-out",
@@ -26,13 +26,13 @@ export const douglasProject: WebsiteProject = {
   ],
   "translations": {
     "ar": {
-      "title": "Douglas — فيا تورينو",
+      "title": "Douglas",
       "location": "فيا تورينو 36، ميلانو، إيطاليا",
       "category": "تجزئة فاخرة · تنفيذ داخلي",
       "description": "مساحة تجزئة معاصرة ضمن النسيج المعماري التاريخي لميلانو. انعكاس لإرثنا الإيطالي في التنفيذ، حيث الدقة والحرفية والاهتمام بالتفاصيل."
     },
     "it": {
-      "title": "Douglas — Via Torino",
+      "title": "Douglas",
       "location": "Via Torino 36, Milano, Italia",
       "category": "Retail di lusso · Fit-out interni",
       "description": "Retail contemporaneo nel tessuto architettonico storico di Milano. Un riflesso della nostra esperienza italiana nella realizzazione, caratterizzata da precisione, maestria e attenzione ai dettagli."

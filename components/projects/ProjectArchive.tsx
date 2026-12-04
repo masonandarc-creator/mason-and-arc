@@ -12,7 +12,7 @@ import NovaHillsProjectCard from "@/components/projects/NovaHillsProjectCard";
 type ProjectFilter = "all" | ServiceSlug;
 
 const projectServices: Record<string, readonly ServiceSlug[]> = {
-  "nova-hills-prime": ["architecture-interiors", "branding-creative-direction", "digital-experiences"],
+  "nova-hills-prime": ["branding-creative-direction", "digital-experiences"],
   "city-edge": ["architecture-interiors", "visualization-communication"],
   "douglas-via-torino": ["architecture-interiors"],
   "norwegian-prima": ["architecture-interiors"],
