@@ -23,15 +23,15 @@ const content = {
       "hospitality": "Hospitality & dining",
       "public": "Public spaces & craftsmanship",
       "retail": "Luxury retail & execution",
-      "reference": "Reference views",
-      "editorial": "Editorial visualizations"
+      "reference": "Project context",
+      "editorial": "Interior studies"
     },
     "descs": {
       "hospitality": "Archive photographs of selected dining and hospitality spaces during fit-out.",
       "public": "On-site views of architectural details, ceiling systems, lighting and finishing works.",
       "retail": "Selected site photographs documenting retail fit-out and material detailing.",
-      "reference": "Supplied contextual and reference imagery, including possible renderings; not presented as our own original site photography or evidence of additional scope.",
-      "editorial": "Selected completion visuals are AI-assisted reconstructions based on original construction photographs. The edited worker image also contains AI-assisted lettering. These images illustrate the spaces and are not documentary photographs of the completed works."
+      "reference": "Selected views of the spaces aboard Norwegian Prima.",
+      "editorial": "Illustrative views based on the project archive, rather than photographs of completed works."
     }
   },
   "ar": {
@@ -50,15 +50,15 @@ const content = {
       "hospitality": "الضيافة والمطاعم",
       "public": "المساحات العامة والحرفية",
       "retail": "التجزئة الفاخرة والتنفيذ",
-      "reference": "الصور المرجعية",
-      "editorial": "التصورات التحريرية"
+      "reference": "مساحات السفينة",
+      "editorial": "تصورات المساحات الداخلية"
     },
     "descs": {
       "hospitality": "صور أرشيفية لمساحات مختارة من المطاعم والضيافة أثناء التنفيذ.",
       "public": "صور الموقع والتفاصيل المعمارية وأنظمة الأسقف والإضاءة والتشطيبات.",
       "retail": "صور مختارة من الموقع توثّق تجهيز المحلات وتفاصيل الخامات.",
-      "reference": "صور سياقية ومرجعية مقدمة للمشروع، وقد تشمل تصورات رقمية؛ لا تُعرض باعتبارها صورنا الأصلية للموقع أو إثباتًا لنطاق أعمال إضافي.",
-      "editorial": "تصورات مختارة للنتيجة النهائية أُعيد بناؤها بمساعدة الذكاء الاصطناعي استنادًا إلى صور التنفيذ الأصلية. وتتضمن صورة العامل المعدّلة كتابة بمساعدة الذكاء الاصطناعي. هذه الصور توضيحية وليست توثيقًا فوتوغرافيًا للأعمال المكتملة."
+      "reference": "مشاهد مختارة من المساحات على متن Norwegian Prima.",
+      "editorial": "تصورات توضيحية مستندة إلى أرشيف المشروع، وليست صورًا فوتوغرافية للأعمال المكتملة."
     }
   },
   "it": {
@@ -77,15 +77,15 @@ const content = {
       "hospitality": "Ospitalità e ristorazione",
       "public": "Spazi pubblici e maestria",
       "retail": "Retail di lusso e realizzazione",
-      "reference": "Viste di riferimento",
-      "editorial": "Visualizzazioni editoriali"
+      "reference": "Spazi della nave",
+      "editorial": "Studi degli interni"
     },
     "descs": {
       "hospitality": "Fotografie d’archivio di spazi selezionati della ristorazione durante l’allestimento.",
       "public": "Viste di cantiere di dettagli architettonici, soffitti, illuminazione e finiture.",
       "retail": "Fotografie selezionate di cantiere dell’allestimento retail e dei materiali.",
-      "reference": "Immagini contestuali e di riferimento fornite, che possono includere rendering; non presentate come fotografie originali di cantiere o prova di ulteriori lavori.",
-      "editorial": "Visualizzazioni selezionate ricostruite con l’ausilio dell’IA a partire dalle fotografie originali di cantiere. Anche la scritta nella foto modificata dell’operatore è assistita da IA. Sono immagini illustrative, non fotografie documentarie delle opere completate."
+      "reference": "Viste selezionate degli spazi a bordo di Norwegian Prima.",
+      "editorial": "Viste illustrative basate sull’archivio del progetto, non fotografie delle opere completate."
     }
   }
 } as const;

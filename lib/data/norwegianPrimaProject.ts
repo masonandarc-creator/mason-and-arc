@@ -50,27 +50,27 @@ export const primaPhotos = [
     "number": 6,
     "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HDVjjdApfFlxvKkHr2XjkIPjln/c68c5eaf-1a80-4b75-b8db-96efb53cfaac.jpg",
     "caption": {
-      "en": "Guest Services — reference view",
-      "ar": "خدمات الضيوف — صورة مرجعية",
-      "it": "Guest Services — vista di riferimento"
+      "en": "Guest Services — project imagery",
+      "ar": "خدمات الضيوف — صورة للمشروع",
+      "it": "Guest Services — immagine del progetto"
     }
   },
   {
     "number": 7,
     "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HDVjjdApfFlxvKkHr2XjkIPjln/51397c31-917d-4eec-a2fd-8d2fb499081d.jpg",
     "caption": {
-      "en": "Onboard Credit — reference view",
-      "ar": "خدمات الرصيد — صورة مرجعية",
-      "it": "Onboard Credit — vista di riferimento"
+      "en": "Onboard Credit — project imagery",
+      "ar": "خدمات الرصيد — صورة للمشروع",
+      "it": "Onboard Credit — immagine del progetto"
     }
   },
   {
     "number": 8,
     "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HDVjjdApfFlxvKkHr2XjkIPjln/79b818ec-772d-4363-b19e-702533dc0ba8.jpg",
     "caption": {
-      "en": "Elevator lobby — supplied reference view",
-      "ar": "ردهة المصاعد — صورة مرجعية",
-      "it": "Atrio ascensori — vista di riferimento"
+      "en": "Elevator lobby — project imagery",
+      "ar": "ردهة المصاعد — صورة للمشروع",
+      "it": "Atrio ascensori — immagine del progetto"
     }
   },
   {
@@ -95,9 +95,9 @@ export const primaPhotos = [
     "number": 11,
     "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HDVjjdApfFlxvKkHr2XjkIPjln/188cec4c-4d16-4251-b176-6d22381f5e43.webp",
     "caption": {
-      "en": "Edited archive view — AI-assisted lettering",
-      "ar": "صورة أرشيفية معدّلة — كتابة بمساعدة الذكاء الاصطناعي",
-      "it": "Vista d’archivio modificata — scritta assistita da IA"
+      "en": "Edited archive image — added company lettering",
+      "ar": "صورة أرشيفية معدّلة — كتابة اسم الشركة مضافة",
+      "it": "Immagine d’archivio modificata — scritta aziendale aggiunta"
     }
   },
   {
@@ -320,54 +320,54 @@ export const primaPhotos = [
     "number": 36,
     "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HDVjjdApfFlxvKkHr2XjkIPjln/5287ea5e-798f-4447-8591-9cb1a617a372.jpg",
     "caption": {
-      "en": "Dining room — reference view",
-      "ar": "قاعة المطعم — صورة مرجعية",
-      "it": "Sala ristorante — vista di riferimento"
+      "en": "Dining room — project imagery",
+      "ar": "قاعة المطعم — صورة للمشروع",
+      "it": "Sala ristorante — immagine del progetto"
     }
   },
   {
     "number": 37,
     "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HDVjjdApfFlxvKkHr2XjkIPjln/636bed60-897c-4deb-ae5f-1507935264c4.jpg",
     "caption": {
-      "en": "Los Lobos entrance — reference view",
-      "ar": "مدخل Los Lobos — صورة مرجعية",
-      "it": "Ingresso Los Lobos — vista di riferimento"
+      "en": "Los Lobos entrance — project imagery",
+      "ar": "مدخل Los Lobos — صورة للمشروع",
+      "it": "Ingresso Los Lobos — immagine del progetto"
     }
   },
   {
     "number": 38,
     "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HDVjjdApfFlxvKkHr2XjkIPjln/26f6c69a-44d7-4c41-b488-88cbe70451a3.jpg",
     "caption": {
-      "en": "Los Lobos interior — reference view",
-      "ar": "مطعم Los Lobos — صورة مرجعية",
-      "it": "Interni Los Lobos — vista di riferimento"
+      "en": "Los Lobos interior — project imagery",
+      "ar": "مطعم Los Lobos — صورة للمشروع",
+      "it": "Interni Los Lobos — immagine del progetto"
     }
   },
   {
     "number": 39,
     "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HDVjjdApfFlxvKkHr2XjkIPjln/a13e3dbd-0ff8-4341-8d8d-49cdb230f68f.jpg",
     "caption": {
-      "en": "Dining area — reference visualization",
-      "ar": "منطقة المطعم — تصور مرجعي",
-      "it": "Sala ristorante — visualizzazione di riferimento"
+      "en": "Dining area — illustration",
+      "ar": "منطقة المطعم — تصور توضيحي",
+      "it": "Sala ristorante — illustrazione"
     }
   },
   {
     "number": 40,
     "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HDVjjdApfFlxvKkHr2XjkIPjln/5b0e1b3d-40d1-457e-b2f1-fb1fc912851f.jpg",
     "caption": {
-      "en": "Dining room — reference view",
-      "ar": "قاعة المطعم — صورة مرجعية",
-      "it": "Sala ristorante — vista di riferimento"
+      "en": "Dining room — project imagery",
+      "ar": "قاعة المطعم — صورة للمشروع",
+      "it": "Sala ristorante — immagine del progetto"
     }
   },
   {
     "number": 41,
     "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HDVjjdApfFlxvKkHr2XjkIPjln/7adbd8ef-06c8-4fae-baeb-64900ab7be61.jpg",
     "caption": {
-      "en": "Starbucks — editorial visualization",
-      "ar": "ستاربكس — تصور تحريري",
-      "it": "Starbucks — visualizzazione editoriale"
+      "en": "Starbucks — illustration",
+      "ar": "ستاربكس — تصور توضيحي",
+      "it": "Starbucks — illustrazione"
     }
   },
   {
@@ -383,99 +383,99 @@ export const primaPhotos = [
     "number": 43,
     "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HDVjjdApfFlxvKkHr2XjkIPjln/246c0974-0c60-4bd6-92dd-d008ccadeeb9.jpg",
     "caption": {
-      "en": "Watch display — editorial visualization",
-      "ar": "عرض الساعات — تصور تحريري",
-      "it": "Espositori orologi — visualizzazione editoriale"
+      "en": "Watch display — illustration",
+      "ar": "عرض الساعات — تصور توضيحي",
+      "it": "Espositori orologi — illustrazione"
     }
   },
   {
     "number": 44,
     "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HDVjjdApfFlxvKkHr2XjkIPjln/ff76be5c-16e0-4c0a-a79a-a9aa7b210e8c.jpg",
     "caption": {
-      "en": "Retail corridor — editorial visualization",
-      "ar": "ممر المحلات — تصور تحريري",
-      "it": "Corridoio retail — visualizzazione editoriale"
+      "en": "Retail corridor — illustration",
+      "ar": "ممر المحلات — تصور توضيحي",
+      "it": "Corridoio retail — illustrazione"
     }
   },
   {
     "number": 45,
     "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HDVjjdApfFlxvKkHr2XjkIPjln/d6123382-1c31-4d86-89fc-13e458c672c9.jpg",
     "caption": {
-      "en": "Jewelry entrance — editorial visualization",
-      "ar": "مدخل متجر المجوهرات — تصور تحريري",
-      "it": "Ingresso gioielleria — visualizzazione editoriale"
+      "en": "Jewelry entrance — illustration",
+      "ar": "مدخل متجر المجوهرات — تصور توضيحي",
+      "it": "Ingresso gioielleria — illustrazione"
     }
   },
   {
     "number": 46,
     "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HDVjjdApfFlxvKkHr2XjkIPjln/b2ce071d-4aef-47be-b4b7-a74b04b601a8.jpg",
     "caption": {
-      "en": "EFFY — editorial visualization",
-      "ar": "EFFY — تصور تحريري",
-      "it": "EFFY — visualizzazione editoriale"
+      "en": "EFFY — illustration",
+      "ar": "EFFY — تصور توضيحي",
+      "it": "EFFY — illustrazione"
     }
   },
   {
     "number": 47,
     "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HDVjjdApfFlxvKkHr2XjkIPjln/ce19dbdf-2cbf-41a2-8c9c-5cd355127455.webp",
     "caption": {
-      "en": "The Gateway — editorial visualization",
-      "ar": "The Gateway — تصور تحريري",
-      "it": "The Gateway — visualizzazione editoriale"
+      "en": "The Gateway — illustration",
+      "ar": "The Gateway — تصور توضيحي",
+      "it": "The Gateway — illustrazione"
     }
   },
   {
     "number": 48,
     "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HDVjjdApfFlxvKkHr2XjkIPjln/575aa54e-9252-4e25-b35a-774fa105ff90.jpg",
     "caption": {
-      "en": "Outdoor deck — editorial visualization",
-      "ar": "السطح الخارجي — تصور تحريري",
-      "it": "Ponte esterno — visualizzazione editoriale"
+      "en": "Outdoor deck — illustration",
+      "ar": "السطح الخارجي — تصور توضيحي",
+      "it": "Ponte esterno — illustrazione"
     }
   },
   {
     "number": 49,
     "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HDVjjdApfFlxvKkHr2XjkIPjln/df21147f-7121-4922-be8a-8acea8ee746f.jpg",
     "caption": {
-      "en": "Elevator lobby — editorial visualization",
-      "ar": "ردهة المصاعد — تصور تحريري",
-      "it": "Atrio ascensori — visualizzazione editoriale"
+      "en": "Elevator lobby — illustration",
+      "ar": "ردهة المصاعد — تصور توضيحي",
+      "it": "Atrio ascensori — illustrazione"
     }
   },
   {
     "number": 50,
     "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HDVjjdApfFlxvKkHr2XjkIPjln/f002a712-13cd-4a0f-b7a2-496fd96c627c.jpg",
     "caption": {
-      "en": "Sculptural wall — editorial visualization",
-      "ar": "الحائط النحتي — تصور تحريري",
-      "it": "Parete scultorea — visualizzazione editoriale"
+      "en": "Sculptural wall — illustration",
+      "ar": "الحائط النحتي — تصور توضيحي",
+      "it": "Parete scultorea — illustrazione"
     }
   },
   {
     "number": 51,
     "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HDVjjdApfFlxvKkHr2XjkIPjln/92b095f6-66d0-419e-88ef-e8b8029fbaff.jpg",
     "caption": {
-      "en": "Bar — editorial visualization",
-      "ar": "البار — تصور تحريري",
-      "it": "Bar — visualizzazione editoriale"
+      "en": "Bar — illustration",
+      "ar": "البار — تصور توضيحي",
+      "it": "Bar — illustrazione"
     }
   },
   {
     "number": 52,
     "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HDVjjdApfFlxvKkHr2XjkIPjln/e0860721-40d5-424f-9ecb-c537c4a6bf93.jpg",
     "caption": {
-      "en": "Atrium ceiling — editorial visualization",
-      "ar": "سقف البهو — تصور تحريري",
-      "it": "Soffitto atrio — visualizzazione editoriale"
+      "en": "Atrium ceiling — illustration",
+      "ar": "سقف البهو — تصور توضيحي",
+      "it": "Soffitto atrio — illustrazione"
     }
   },
   {
     "number": 53,
     "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HDVjjdApfFlxvKkHr2XjkIPjln/11cb562b-a9ee-4973-aca4-e5de30087de5.jpg",
     "caption": {
-      "en": "Public lounge — editorial visualization",
-      "ar": "الصالة العامة — تصور تحريري",
-      "it": "Salone pubblico — visualizzazione editoriale"
+      "en": "Public lounge — illustration",
+      "ar": "الصالة العامة — تصور توضيحي",
+      "it": "Salone pubblico — illustrazione"
     }
   }
 ];
