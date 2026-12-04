@@ -95,9 +95,9 @@ export const primaPhotos = [
     "number": 11,
     "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HDVjjdApfFlxvKkHr2XjkIPjln/188cec4c-4d16-4251-b176-6d22381f5e43.webp",
     "caption": {
-      "en": "Edited archive image — added company lettering",
-      "ar": "صورة أرشيفية معدّلة — كتابة اسم الشركة مضافة",
-      "it": "Immagine d’archivio modificata — scritta aziendale aggiunta"
+      "en": "During execution — edited image",
+      "ar": "أثناء التنفيذ — صورة معدّلة",
+      "it": "Durante i lavori — immagine modificata"
     }
   },
   {
@@ -499,6 +499,7 @@ export const primaGroups = [
     "key": "public",
     "numbers": [
       2,
+      11,
       3,
       5,
       15,
@@ -553,8 +554,7 @@ export const primaGroups = [
       50,
       51,
       52,
-      53,
-      11
+      53
     ]
   }
 ] as const;

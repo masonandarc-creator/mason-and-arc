@@ -31,7 +31,7 @@ const content = {
       "public": "On-site views of architectural details, ceiling systems, lighting and finishing works.",
       "retail": "Selected site photographs documenting retail fit-out and material detailing.",
       "reference": "Selected views of the spaces aboard Norwegian Prima.",
-      "editorial": "Illustrative views based on the project archive, rather than photographs of completed works."
+      "editorial": ""
     }
   },
   "ar": {
@@ -58,7 +58,7 @@ const content = {
       "public": "صور الموقع والتفاصيل المعمارية وأنظمة الأسقف والإضاءة والتشطيبات.",
       "retail": "صور مختارة من الموقع توثّق تجهيز المحلات وتفاصيل الخامات.",
       "reference": "مشاهد مختارة من المساحات على متن Norwegian Prima.",
-      "editorial": "تصورات توضيحية مستندة إلى أرشيف المشروع، وليست صورًا فوتوغرافية للأعمال المكتملة."
+      "editorial": ""
     }
   },
   "it": {
@@ -85,7 +85,7 @@ const content = {
       "public": "Viste di cantiere di dettagli architettonici, soffitti, illuminazione e finiture.",
       "retail": "Fotografie selezionate di cantiere dell’allestimento retail e dei materiali.",
       "reference": "Viste selezionate degli spazi a bordo di Norwegian Prima.",
-      "editorial": "Viste illustrative basate sull’archivio del progetto, non fotografie delle opere completate."
+      "editorial": ""
     }
   }
 } as const;
@@ -115,7 +115,7 @@ export default function NorwegianPrimaCaseStudy({ project }: { project: WebsiteP
       </section>
       {primaGroups.map((group) => <section key={group.key} className="px-6 pb-20 sm:px-8 md:px-10 md:pb-28 lg:px-16">
         <h2 className="border-t border-neutral-300 pt-7 text-[clamp(2rem,4vw,4rem)] font-light leading-[1.12] tracking-[-.04em]">{t.titles[group.key]}</h2>
-        <p className="mt-5 max-w-3xl text-sm leading-7 text-neutral-600 md:text-base">{t.descs[group.key]}</p>
+        {t.descs[group.key] && (<p className="mt-5 max-w-3xl text-sm leading-7 text-neutral-600 md:text-base">{t.descs[group.key]}</p>)}
         <div className="mt-8 grid grid-cols-2 items-start gap-x-3 gap-y-7 sm:gap-6 lg:grid-cols-3 lg:gap-y-10">
           {group.numbers.map(number => { const photo = primaPhotos[number-1]; return <figure key={photo.number} className="min-w-0">
             <a href={photo.url} target="_blank" rel="noopener noreferrer" className="block cursor-zoom-in"><div className="relative aspect-[4/3] overflow-hidden bg-neutral-100"><Image src={photo.url} alt={photo.caption[locale]} fill unoptimized loading="lazy" sizes="(min-width:1024px) 33vw, 50vw" className="object-contain" /></div></a>
