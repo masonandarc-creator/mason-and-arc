@@ -3,6 +3,7 @@
 import Image from "next/image";
 import CityEdgeCaseStudy from "./CityEdgeCaseStudy";
 import DouglasCaseStudy from "./DouglasCaseStudy";
+import NorwegianPrimaCaseStudy from "./NorwegianPrimaCaseStudy";
 import LetsCreateCTA from "@/components/shared/LetsCreateCTA";
 import Link from "next/link";
 import { localizedText, localizedYear, projectCopy, useLocale } from "@/components/i18n/LocaleProvider";
@@ -21,6 +22,7 @@ function SectionImages({ images, title, locale, layout }: { images: WebsiteProje
 }
 
 export default function ProjectDetail({ project }: { project: WebsiteProject }) {
+  if (project.slug === "norwegian-prima") return <NorwegianPrimaCaseStudy project={project} />;
   if (project.slug === "douglas-via-torino") return <DouglasCaseStudy project={project} />;
   return project.slug === "city-edge" ? <CityEdgeCaseStudy project={project} /> : <GenericProjectDetail project={project} />;
 }
