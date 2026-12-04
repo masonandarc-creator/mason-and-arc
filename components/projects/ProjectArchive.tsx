@@ -1,14 +1,51 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
+import { servicesContent, serviceSlugs, type ServiceSlug } from "@/components/services/ServicesHero";
 import Image from "next/image";
 import LetsCreateCTA from "@/components/shared/LetsCreateCTA";
 import { localizedYear, projectCopy, useLocale } from "@/components/i18n/LocaleProvider";
 import type { WebsiteProject } from "@/lib/server/websiteProjects";
 import NovaHillsProjectCard from "@/components/projects/NovaHillsProjectCard";
 
+type ProjectFilter = "all" | ServiceSlug;
+
+const projectServices: Record<string, readonly ServiceSlug[]> = {
+  "nova-hills-prime": ["architecture-interiors", "branding-creative-direction", "digital-experiences"],
+  "city-edge": ["architecture-interiors", "visualization-communication"],
+  "douglas-via-torino": ["architecture-interiors"],
+  "norwegian-prima": ["architecture-interiors"],
+};
+
+const filterCopy = {
+  en: { all: "All", label: "Filter by service", empty: "No published projects for this service yet." },
+  ar: { all: "الكل", label: "تصفية حسب الخدمة", empty: "لا توجد مشروعات منشورة لهذه الخدمة حتى الآن." },
+  it: { all: "Tutti", label: "Filtra per servizio", empty: "Nessun progetto pubblicato per questo servizio." },
+} as const;
+
+function servicesFor(project: WebsiteProject): readonly ServiceSlug[] {
+  if (projectServices[project.slug]) return projectServices[project.slug];
+  const category = project.category.toLowerCase();
+  return serviceSlugs.filter(service => {
+    switch (service) {
+      case "architecture-interiors": return /architect|interior|fit.out|architettura|interni|عمارة|داخلي/.test(category);
+      case "branding-creative-direction": return /brand|creative direction|identità|هوية/.test(category);
+      case "visualization-communication": return /visuali[sz]ation|communication|visualizzazione|comunicazione|تصور|تواصل/.test(category);
+      case "digital-experiences": return /digital|website|web design|رقمي|مواقع/.test(category);
+    }
+  });
+}
+
 export default function ProjectArchive({ projects, canEdit }: { projects: WebsiteProject[]; canEdit: boolean }) {
   const { locale, copy } = useLocale();
+  const [active, setActive] = useState<ProjectFilter>("all");
+  const t = filterCopy[locale];
+  const filters: { key: ProjectFilter; label: string }[] = [{ key: "all", label: t.all }, ...serviceSlugs.map((key, i) => ({ key, label: servicesContent[locale].services[i].title }))];
+  const archiveProjects = projects.filter(project => project.slug !== "nova-hills-prime");
+  const visible = archiveProjects.map((project, index) => ({ project, index })).filter(({ project }) => active === "all" || servicesFor(project).includes(active));
+  const showNova = active === "all" || projectServices["nova-hills-prime"].includes(active);
+  const count = visible.length + (showNova ? 1 : 0);
 
   return (
     <main className="min-h-screen bg-[#f8f7f4] text-neutral-900">
@@ -23,14 +60,17 @@ export default function ProjectArchive({ projects, canEdit }: { projects: Websit
         </div>
       </section>
 
-      <section className="border-y border-neutral-300 px-6 py-5 text-[9px] uppercase tracking-[.3em] text-neutral-400 sm:px-8 md:px-12 lg:px-16 xl:px-20">
-        {copy.publishedWork} · {projects.filter((project) => project.slug !== "nova-hills-prime").length + 1} {projects.filter((project) => project.slug !== "nova-hills-prime").length + 1 === 1 ? copy.projectSingular : copy.projectPlural}
+      <section dir={locale === "ar" ? "rtl" : "ltr"} className="border-y border-neutral-300 px-6 sm:px-8 md:px-12 lg:px-16 xl:px-20">
+        <div role="group" aria-label={t.label} className="flex flex-wrap items-center gap-x-5 gap-y-1 py-3 md:gap-x-8 md:py-4">
+          {filters.map(filter => <button key={filter.key} type="button" aria-pressed={active === filter.key} aria-controls="project-archive-results" onClick={() => setActive(filter.key)} className={`min-h-11 border-b py-2 text-start text-xs leading-5 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4F6B7A] sm:text-sm ${active === filter.key ? "border-neutral-900 font-medium text-neutral-900" : "border-transparent text-neutral-500 hover:text-neutral-900"}`}>{filter.label}</button>)}
+        </div>
+        <p aria-live="polite" aria-atomic="true" className="border-t border-neutral-200 py-4 text-[9px] uppercase tracking-[.3em] text-neutral-500">{copy.publishedWork} · {localizedYear(String(count), locale)} {count === 1 ? copy.projectSingular : copy.projectPlural}</p>
       </section>
 
       <section className="px-5 pb-32 pt-10 sm:px-8 md:px-10 lg:px-14 xl:px-16">
-        <div className="border-t border-neutral-300">
-          <NovaHillsProjectCard mode="archive" />
-          {projects.filter((project) => project.slug !== "nova-hills-prime").map((project, index) => {
+        <div id="project-archive-results" className="border-t border-neutral-300">
+          {showNova && <NovaHillsProjectCard mode="archive" />}
+          {visible.map(({ project, index }) => {
             const translated = projectCopy(project, locale);
             return <Link key={project.id} href={`/projects/${project.slug}`} className="group block border-b border-neutral-300 py-8 md:py-12">
               <div className="mb-7 flex items-center justify-between gap-4 text-[8px] uppercase tracking-[.3em] text-neutral-400">
@@ -48,7 +88,7 @@ export default function ProjectArchive({ projects, canEdit }: { projects: Websit
               </div>
             </Link>;
           })}
-          {!projects.length && <div className="py-24 text-center text-sm text-neutral-500">{copy.emptyProjects}</div>}
+          {count === 0 && <div className="py-24 text-center text-sm text-neutral-500">{t.empty}</div>}
         </div>
       </section>
       <LetsCreateCTA />
