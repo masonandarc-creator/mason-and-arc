@@ -38,13 +38,13 @@ export const metadata: Metadata = {
     siteName: "Mason & Arc",
     title: "Mason & Arc — Multidisciplinary Design Studio",
     description: "Architecture & Interiors, Branding & Creative Direction, Visualization & Communication, and Digital Experiences by Mason & Arc.",
-    images: [{ url: "/images/hero.png", alt: "Mason & Arc — Multidisciplinary Design Studio" }],
+    images: [{ url: "https://d2ol7oe51mr4n9.cloudfront.net/user_3HDVjjdApfFlxvKkHr2XjkIPjln/a038160e-176f-4621-996a-29acbc8cbf46.png", alt: "Mason & Arc — Multidisciplinary Design Studio" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Mason & Arc — Multidisciplinary Design Studio",
     description: "Architecture & Interiors, Branding & Creative Direction, Visualization & Communication, and Digital Experiences by Mason & Arc.",
-    images: ["/images/hero.png"],
+    images: ["https://d2ol7oe51mr4n9.cloudfront.net/user_3HDVjjdApfFlxvKkHr2XjkIPjln/a038160e-176f-4621-996a-29acbc8cbf46.png"],
   },
 
   icons: {
