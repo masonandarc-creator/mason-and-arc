@@ -16,6 +16,7 @@ const projectServices: Record<string, readonly ServiceSlug[]> = {
   "city-edge": ["architecture-interiors", "visualization-communication"],
   "douglas-via-torino": ["architecture-interiors"],
   "norwegian-prima": ["architecture-interiors"],
+  "rinascente-rooftop-terrazza": ["architecture-interiors"],
 };
 
 const filterCopy = {
@@ -77,7 +78,7 @@ export default function ProjectArchive({ projects, canEdit }: { projects: Websit
                 <span>{String(index + 2).padStart(2, "0")} · {translated.location}</span><span>{localizedYear(project.year, locale)}</span>
               </div>
               <div className="relative h-[58vh] min-h-[380px] overflow-hidden bg-neutral-200 md:h-[72vh]">
-                <Image src={project.image_url} alt={translated.title} fill unoptimized={["douglas-via-torino", "norwegian-prima"].includes(project.slug)} priority={index === 0} sizes="100vw" className="object-cover transition-transform duration-[1400ms] group-hover:scale-[1.035]" />
+                <Image src={project.image_url} alt={translated.title} fill unoptimized={["douglas-via-torino", "norwegian-prima", "rinascente-rooftop-terrazza"].includes(project.slug)} priority={index === 0} sizes="100vw" className="object-cover transition-transform duration-[1400ms] group-hover:scale-[1.035]" />
               </div>
               <div className="mt-7 flex items-end justify-between gap-6">
                 <div>
