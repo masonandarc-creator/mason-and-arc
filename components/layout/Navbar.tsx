@@ -10,8 +10,10 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const { locale, setLocale, copy } = useLocale();
-  // Keep the logo and menu visible on light pages and on the black menu overlay.
-  const whiteChrome = pathname === "/" || pathname.startsWith("/projects/") || open;
+  // Light editorial case studies use black chrome; image/dark heroes and the menu use white.
+  const route = pathname.replace(/\/$/, "") || "/";
+  const lightCaseStudies = ["/projects/city-edge", "/projects/douglas-via-torino", "/projects/norwegian-prima", "/projects/rinascente-rooftop-terrazza"];
+  const whiteChrome = open || route === "/" || (route.startsWith("/projects/") && !lightCaseStudies.includes(route));
 
   useEffect(() => {
     if (!open) return;

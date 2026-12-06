@@ -87,65 +87,43 @@ export default function CityEdgeCaseStudy({ project }: { project: WebsiteProject
     : "font-[var(--font-body)] font-light leading-[.99] tracking-[-.055em]";
 
   return (
-    <main className="min-w-0 overflow-x-clip bg-[#f8f7f4] text-neutral-900">
-      <section aria-label={translated.title} className="relative flex h-[100svh] min-h-[590px] flex-col justify-end overflow-hidden bg-neutral-900 text-white">
-        <Image
-          src={project.image_url}
-          alt={translated.title}
-          fill
-          priority
-          unoptimized
-          sizes="100vw"
-          className="object-cover object-center"
-        />
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-black/55" />
-        <div className="relative z-10 flex h-full flex-col justify-between px-6 pb-12 pt-32 sm:px-8 md:px-10 md:pb-16 lg:px-16">
-          <div className="flex flex-wrap items-start justify-between gap-4 text-[11px] font-medium tracking-[.1em] text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)]">
-            <Link href="/projects" className="inline-flex min-h-11 items-center gap-3 underline-offset-4 transition-opacity hover:opacity-70 hover:underline">
-              <span aria-hidden="true">←</span> {copy.back}
-            </Link>
-            <span className="flex min-h-11 items-center text-end">{copy.selected}</span>
-          </div>
-          <div className="grid items-end gap-8 lg:grid-cols-[1fr_auto]">
-            <h1 className={(locale === "ar"
-              ? "font-[var(--font-arabic)] text-[clamp(3.5rem,9vw,8.6rem)] font-light leading-[1.12]"
-              : "font-[var(--font-display)] text-[clamp(4rem,13vw,12rem)] uppercase leading-[.85] tracking-[-.035em]") + " max-w-full break-words"}>
-              {translated.title}
-            </h1>
-            <span className="text-[10px] tracking-[.16em] text-white/75 lg:pb-2">{translated.location}</span>
-          </div>
-        </div>
-      </section>
-
-      <section className="px-6 pb-24 pt-20 sm:px-8 md:px-10 md:pb-36 md:pt-28 lg:px-16">
-        <div className="grid gap-9 border-t border-neutral-300 pt-7 lg:grid-cols-[.34fr_1.66fr] lg:gap-12">
-          <p className="text-[10px] tracking-[.16em] text-neutral-500">{copy.overviewLabel}</p>
-          <div>
-            <h2 className={titleClass + " max-w-5xl text-[clamp(2.9rem,6vw,6rem)]"}>{copy.overviewTitle}</h2>
-            <p className="mt-10 max-w-3xl text-base font-light leading-8 text-neutral-600 md:mt-14 md:text-lg md:leading-9">
-              {translated.description}
-            </p>
-            <dl className="mt-16 grid gap-7 border-t border-neutral-300 pt-6 sm:grid-cols-3 sm:gap-6 md:mt-20">
+    <main dir={locale === "ar" ? "rtl" : "ltr"} className="min-w-0 overflow-x-clip bg-[#f8f7f4] text-neutral-900">
+      <section className="px-6 pb-16 pt-32 sm:px-8 md:px-10 md:pb-24 md:pt-40 lg:px-16">
+        <Link href="/projects" className="inline-flex min-h-11 items-center gap-3 text-xs text-neutral-600 hover:text-black">
+          <span aria-hidden="true">{locale === "ar" ? "→" : "←"}</span> {copy.back}
+        </Link>
+        <div className="mt-8 grid gap-9 border-t border-neutral-300 pt-7 lg:grid-cols-2 lg:items-start lg:gap-16">
+          <div className="min-w-0">
+            <p className="text-[10px] tracking-wide text-[#4F6B7A]">{copy.selected}</p>
+            <h1 className="mt-6 break-words text-[clamp(2.8rem,6vw,6.5rem)] font-light leading-[1.05] tracking-[-.045em]">{translated.title}</h1>
+            <p className="mt-6 text-sm text-neutral-600">{copy.overviewTitle}</p>
+            <p className="mt-8 max-w-2xl text-lg font-light leading-8 text-neutral-600">{translated.description}</p>
+            <dl className="mt-10 border-t border-neutral-300">
               {[
-                [copy.type, translated.category],
                 [copy.place, translated.location],
+                [copy.type, translated.category],
                 [copy.period, localizedYear(project.year, locale)],
               ].map(([label, value]) => (
-                <div key={label}>
-                  <dt className="text-[9px] uppercase tracking-[.16em] text-neutral-500">{label}</dt>
-                  <dd className="mt-3 text-base font-light leading-6">{value}</dd>
+                <div key={label} className="grid grid-cols-[minmax(90px,.42fr)_minmax(0,1fr)] gap-4 border-b border-neutral-300 py-4">
+                  <dt className="text-xs font-medium text-[#4F6B7A]">{label}</dt>
+                  <dd className="text-sm leading-6 text-neutral-700">{value}</dd>
                 </div>
               ))}
             </dl>
           </div>
+          <a href={project.image_url} target="_blank" rel="noopener noreferrer" className="block cursor-zoom-in">
+            <div className="relative aspect-square overflow-hidden bg-neutral-200">
+              <Image src={project.image_url} alt={translated.title} fill priority unoptimized sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
+            </div>
+          </a>
         </div>
       </section>
 
-      <section className="bg-[#f2f2f0] px-6 pb-24 pt-20 text-neutral-900 sm:px-8 md:px-10 md:pb-32 md:pt-28 lg:px-16">
+      <section className="px-6 pb-20 sm:px-8 md:px-10 md:pb-28 lg:px-16">
         <div className="grid gap-9 border-t border-neutral-400/50 pt-7 lg:grid-cols-[.34fr_1.66fr] lg:gap-12">
           <p className="text-[10px] tracking-[.16em] text-neutral-500">{copy.conceptLabel}</p>
           <div>
-            <h2 className={titleClass + " max-w-5xl text-[clamp(2.9rem,6vw,6rem)]"}>{copy.conceptTitle}</h2>
+            <h2 className={titleClass + " max-w-5xl text-[clamp(2rem,4vw,4rem)]"}>{copy.conceptTitle}</h2>
             <p className="mt-9 max-w-2xl text-base font-light leading-8 text-neutral-600 md:mt-12">
               {conceptBody || copy.conceptFallback}
             </p>
@@ -178,11 +156,11 @@ export default function CityEdgeCaseStudy({ project }: { project: WebsiteProject
         )}
       </section>
 
-      <section className="px-6 pb-24 pt-20 sm:px-8 md:px-10 md:pb-32 md:pt-28 lg:px-16">
+      <section className="px-6 pb-20 sm:px-8 md:px-10 md:pb-28 lg:px-16">
         <div className="grid gap-9 border-t border-neutral-300 pt-7 lg:grid-cols-[.34fr_1.66fr] lg:gap-12">
           <p className="text-[10px] tracking-[.16em] text-neutral-500">{copy.scopeLabel}</p>
           <div>
-            <h2 className={titleClass + " max-w-5xl text-[clamp(2.9rem,6vw,6rem)]"}>{copy.scopeTitle}</h2>
+            <h2 className={titleClass + " max-w-5xl text-[clamp(2rem,4vw,4rem)]"}>{copy.scopeTitle}</h2>
             {designScope.length > 0 && (
               <ol className="mt-14 border-t border-neutral-300 md:mt-20">
                 {designScope.map((item, index) => (
@@ -204,7 +182,7 @@ export default function CityEdgeCaseStudy({ project }: { project: WebsiteProject
       </section>
 
       {gallery.length > 0 && (
-        <section className="bg-[#eeece7] px-6 pb-24 pt-20 sm:px-8 md:px-10 lg:px-16">
+        <section className="px-6 pb-20 sm:px-8 md:px-10 md:pb-28 lg:px-16">
           <p className="border-t border-neutral-300 pt-7 text-[10px] tracking-[.16em] text-neutral-500">{copy.extraLabel}</p>
           <div className="mt-12 grid gap-5 md:grid-cols-2">
             {gallery.map((src, index) => (
