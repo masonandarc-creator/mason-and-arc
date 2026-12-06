@@ -61,7 +61,7 @@ export function mapWebsiteProject(row: Record<string, unknown>, relationSections
   const slug = String(row.slug || "");
   const savedSections = relationSections?.length ? relationSections.map((raw) => ({ id: String(raw.id), eyebrow: localized(raw.eyebrow), title: localized(raw.title), body: localized(raw.description), hero_statement: localized(raw.hero_statement), layout: ["gallery", "drawings", "full_bleed"].includes(String(raw.layout)) ? String(raw.layout) as WebsiteProjectSection["layout"] : "editorial", is_visible: raw.is_visible !== false, images: Array.isArray(raw.images) ? (raw.images as Record<string, unknown>[]).map((image) => ({ id: String(image.id), image_url: publicImage(id, String(image.image_url || ""), updatedAt, `kind=section-image&id=${encodeURIComponent(String(image.id))}`), caption: localized(image.caption), alt_text: localized(image.alt_text), layout: ["landscape", "portrait", "drawing", "full_bleed"].includes(String(image.layout)) ? String(image.layout) as WebsiteProjectSectionImage["layout"] : "auto" })) : [] })) : legacySections(row);
   const storedCMS = (row.translations as { _cms?: WebsiteCMS } | null)?._cms;
-  const cms = storedCMS?.managed ? storedCMS : defaultCMS(slug);
+  const cms = storedCMS?.managed ? {...defaultCMS(slug),...storedCMS} : defaultCMS(slug);
   useCanonicalPublicCopy = useCanonicalPublicCopy && !cms.managed;
   const sections = slug === "city-edge" && !cms.managed && (useCanonicalPublicCopy || !savedSections.length) ? cityEdgeSections : savedSections;
   const savedTranslations = row.translations && typeof row.translations === "object" && !Array.isArray(row.translations) ? row.translations as WebsiteProject["translations"] : {};
@@ -95,19 +95,19 @@ export async function listPublishedWebsiteProjects() {
  const result=await query<Record<string,unknown>>(`SELECT ${fields} FROM website_projects ORDER BY updated_at DESC`);
  const rows=await hydrate(result.rows,true);
  const bySlug=new Map(rows.map(p=>[p.slug,p]));
- const originals=legacyPublic.map(p=>bySlug.get(p.slug)||p).filter(p=>p.published);
+ const originals=legacyPublic.map(p=>{const row=bySlug.get(p.slug);return row?.cms?.managed?row:p;}).filter(p=>p.published);
  return [...rows.filter(p=>p.published&&!legacyPublic.some(s=>s.slug===p.slug)),...originals];
 }
 export async function getPublishedWebsiteProject(slug:string) {
  if (!process.env.DATABASE_URL) return [...fallbackWebsiteProjects,...legacyPublic].find(p=>p.slug===slug)||null;
  const result=await query<Record<string,unknown>>(`SELECT ${fields} FROM website_projects WHERE slug=$1 LIMIT 1`,[slug]);
- if(result.rows.length){const [p]=await hydrate(result.rows,true);return p.published?p:null;}
+ if(result.rows.length){const [p]=await hydrate(result.rows,true);const legacy=legacyPublic.find(s=>s.slug===slug);if(legacy&&!p.cms?.managed)return legacy;return p.published?p:null;}
  return legacyPublic.find(p=>p.slug===slug)||null;
 }
 export async function listAdminWebsiteProjects() {
  const result=await query<Record<string,unknown>>(`SELECT ${fields} FROM website_projects ORDER BY updated_at DESC`);
  const rows=await hydrate(result.rows,true);
- return [...rows,...archiveSeeds.filter(s=>!rows.some(p=>p.slug===s.slug))];
+ return [...rows.map(p=>{const seed=archiveSeeds.find(s=>s.slug===p.slug);return seed&&!p.cms?.managed?{...seed,id:p.id}:p;}),...archiveSeeds.filter(s=>!rows.some(p=>p.slug===s.slug))];
 }
 export async function getAdminWebsiteProject(id:string) {
  const result=await query<Record<string,unknown>>(`SELECT ${fields} FROM website_projects WHERE id=$1 LIMIT 1`,[id]);

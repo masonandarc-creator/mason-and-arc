@@ -30,7 +30,8 @@ export default function Navbar() {
 
   return (
     <>
-      <header
+      <style>{`body:has(main[data-portfolio-light]) header[data-portfolio-nav="closed"] img[data-portfolio-logo]{filter:brightness(0)} body:has(main[data-portfolio-light]) header[data-portfolio-nav="closed"] [data-portfolio-menu-line]{background:#000}`}</style>
+      <header data-portfolio-nav={open?"open":"closed"}
         className="
           absolute
           inset-x-0
@@ -56,6 +57,7 @@ export default function Navbar() {
             "
           >
             <Image
+              data-portfolio-logo=""
               src="/images/logo-mason-arc.png"
               alt="Mason & Arc"
               width={500}
@@ -81,7 +83,7 @@ export default function Navbar() {
               justify-center
             "
           >
-            <span
+            <span data-portfolio-menu-line=""
               className={`
                 absolute
                 block
@@ -94,7 +96,7 @@ export default function Navbar() {
                 ${open ? "rotate-45" : "-translate-y-[5px]"}
               `}
             />
-            <span
+            <span data-portfolio-menu-line=""
               className={`
                 absolute
                 block

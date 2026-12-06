@@ -121,6 +121,7 @@ export async function POST(request: Request) {
     const user = await requireServerUser(["Owner"]);
     const value = body(await request.json());
     if (!value.title || !value.slug || !value.imageUrl) return NextResponse.json({ error: "Title, public URL and cover image are required." }, { status: 400 });
+    if (archiveSeeds.some(p=>p.slug===value.slug)) return NextResponse.json({error:"This archive project already exists. Select it in the project list."},{status:409});
     const id = `WEB-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
     await withTransaction(async client => {
     await client.query(
@@ -143,6 +144,7 @@ export async function PATCH(request: Request) {
     const raw = await request.json() as Record<string, unknown>;
     const id = text(raw.id, 100);
     const value = body(raw);
+    if (Array.isArray(raw.gallery) && raw.gallery.length > 100) return NextResponse.json({error:"Maximum 100 gallery images."},{status:400});
     if (!id || !value.title || !value.slug || !value.imageUrl) return NextResponse.json({ error: "ID, title, public URL and cover image are required." }, { status: 400 });
 
     const seed=archiveSeeds.find(p=>p.id===id);
@@ -152,7 +154,7 @@ export async function PATCH(request: Request) {
       if(!current&&!seed)return false;
       const originalSlug=current?.slug||seed?.slug;
       if(originalSlug!==value.slug)throw new Error("SLUG_LOCKED");
-      if(isPublicProxy(value.imageUrl)&&current?.image_url)value.imageUrl=current.image_url;
+      if(isPublicProxy(value.imageUrl)){if(!current?.image_url||isPublicProxy(current.image_url))throw new Error("IMAGE_PROXY");value.imageUrl=current.image_url;}
       value.gallery=value.gallery.map(url=>{
         if(!isPublicProxy(url))return url;
         const n=Number(new URL(url,"https://localhost").searchParams.get("index"));
@@ -183,18 +185,21 @@ export async function DELETE(request: Request) {
     const user = await requireServerUser(["Owner"]);
     const id = new URL(request.url).searchParams.get("id") || "";
     if (!id) return NextResponse.json({ error: "Project ID is required." }, { status: 400 });
-    const seed=archiveSeeds.find(p=>p.id===id);
-    if(seed){
-      const hidden=await query("UPDATE website_projects SET published=false,updated_at=NOW() WHERE id=$1 RETURNING id",[id]);
-      if(!hidden.rows.length){
-        await query(`INSERT INTO website_projects(id,slug,title,location,year,category,description,image_url,gallery,translations,content_sections,published) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,false) ON CONFLICT(slug) DO UPDATE SET published=false`,[seed.id,seed.slug,seed.title,seed.location,seed.year,seed.category,seed.description,seed.image_url,JSON.stringify(seed.gallery),JSON.stringify({...seed.translations,_cms:{...seed.cms,managed:true}}),JSON.stringify(legacySections(contentSections(seed.content_sections)))]);
-        await withTransaction(client=>replaceSections(client,id,contentSections(seed.content_sections)));
+    const removed=await withTransaction(async client=>{
+      const row=await client.query<{slug:string}>("SELECT slug FROM website_projects WHERE id=$1 FOR UPDATE",[id]);
+      const seed=archiveSeeds.find(p=>p.id===id||p.slug===row.rows[0]?.slug);
+      if(seed){
+        if(row.rows.length)await client.query("UPDATE website_projects SET published=false,translations=jsonb_set(COALESCE(translations,\'{}\'::jsonb),\'{_cms}\',COALESCE(translations->\'_cms\',\'{}\'::jsonb)||\'{"managed":true}\'::jsonb),updated_at=NOW() WHERE id=$1",[id]);
+        else{
+          const sections=contentSections(seed.content_sections);
+          await client.query(`INSERT INTO website_projects(id,slug,title,location,year,category,description,image_url,gallery,translations,content_sections,published) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,false)`,[seed.id,seed.slug,seed.title,seed.location,seed.year,seed.category,seed.description,seed.image_url,JSON.stringify(seed.gallery),JSON.stringify({...seed.translations,_cms:{...seed.cms,managed:true}}),JSON.stringify(legacySections(sections))]);
+          await replaceSections(client,seed.id,sections);
+        }
+        return true;
       }
-      await audit("website_project.unpublished","WebsiteProject",id,{actor:user.id});
-      return NextResponse.json({ok:true});
-    }
-    const result = await query("DELETE FROM website_projects WHERE id=$1 RETURNING id", [id]);
-    if (!result.rows[0]) return NextResponse.json({ error: "Website project not found." }, { status: 404 });
+      const result=await client.query("DELETE FROM website_projects WHERE id=$1 RETURNING id",[id]);return Boolean(result.rows.length);
+    });
+    if(!removed)return NextResponse.json({error:"Website project not found."},{status:404});
     await audit("website_project.deleted", "WebsiteProject", id, { actor: user.id });
     return NextResponse.json({ ok: true });
   } catch (error) {
