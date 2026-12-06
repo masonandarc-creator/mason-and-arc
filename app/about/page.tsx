@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -18,6 +19,9 @@ const content = {
     storyLabel: "Our story",
     storyTitle: "European roots. A new chapter in Egypt.",
     story: "Our story is rooted in OMAR GROUP S.r.l., an Italian company whose experience dates back to the 2000s. Its European portfolio spans Italy, France, Switzerland, Germany and Monaco, including work on projects involving leading names such as Rinascente, Fincantieri, Zara and Burger King, among others. In 2024, Mason&Arc brought that experience to Egypt, combining European know-how with a contemporary, multidisciplinary approach to design and execution. We continue to build on that foundation today, project by project.",
+    heritageTitle: "Rooted in Italy. Continuing in Egypt.",
+    heritageCaption: "Our Italian heritage extends beyond design, grounded in years of on-site experience, craftsmanship and execution through OMAR GROUP S.r.l.",
+    heritageAlt: "Four OMAR GROUP S.r.l. company vehicles parked along a street.",
     timeline: [
       { year: "2000s", title: "Italy — European roots", description: "The Italian experience behind Mason&Arc takes shape and develops across Europe." },
       { year: "2024", title: "Egypt — Mason&Arc", description: "A new chapter in Egypt, building on the experience of OMAR GROUP S.r.l." },
@@ -35,6 +39,9 @@ const content = {
     storyLabel: "قصتنا",
     storyTitle: "جذور أوروبية. وفصل جديد في مصر.",
     story: "تعود جذورنا إلى شركة OMAR GROUP S.r.l. الإيطالية، التي تمتد خبراتها إلى سنوات الألفينيات. وتشمل مسيرتها أعمالًا في إيطاليا وفرنسا وسويسرا وألمانيا وموناكو، من بينها المشاركة في مشروعات مرتبطة بأسماء عالمية بارزة مثل Rinascente وFincantieri وZara وBurger King، إلى جانب العديد من الأسماء الأخرى. وفي عام ٢٠٢٤، انتقلت هذه الخبرات إلى مصر من خلال Mason&Arc، لتجمع بين الخبرة الأوروبية ورؤية معاصرة متعددة التخصصات في التصميم والتنفيذ. ومنذ ذلك الحين، نواصل تطوير أعمالنا والبناء على هذه الخبرات، مشروعًا بعد آخر.",
+    heritageTitle: "جذور في إيطاليا. ومسيرة مستمرة في مصر.",
+    heritageCaption: "تمتد جذورنا الإيطالية إلى ما هو أبعد من التصميم، مستندةً إلى سنوات من الخبرة الميدانية والحرفية والتنفيذ من خلال OMAR GROUP S.r.l.",
+    heritageAlt: "أربع سيارات تابعة لشركة OMAR GROUP S.r.l. مصطفة في أحد الشوارع.",
     timeline: [
       { year: "الألفينيات", title: "إيطاليا — الجذور الأوروبية", description: "تشكّلت الخبرات الإيطالية التي يستند إليها Mason&Arc وتطوّرت عبر أوروبا." },
       { year: "٢٠٢٤", title: "مصر — Mason&Arc", description: "فصل جديد في مصر يستند إلى خبرات OMAR GROUP S.r.l." },
@@ -52,6 +59,9 @@ const content = {
     storyLabel: "La nostra storia",
     storyTitle: "Radici europee. Un nuovo capitolo in Egitto.",
     story: "La nostra storia affonda le radici in OMAR GROUP S.r.l., una società italiana con un’esperienza che risale agli anni Duemila. Il suo percorso europeo comprende attività in Italia, Francia, Svizzera, Germania e Monaco, con contributi a progetti legati a realtà di rilievo internazionale come Rinascente, Fincantieri, Zara e Burger King, tra le altre. Nel 2024, Mason&Arc ha portato questa esperienza in Egitto, unendo il know-how europeo a una visione contemporanea e multidisciplinare della progettazione e della realizzazione. Oggi continuiamo a costruire su queste basi, progetto dopo progetto.",
+    heritageTitle: "Radici in Italia. Un percorso che continua in Egitto.",
+    heritageCaption: "Le nostre radici italiane vanno oltre la progettazione, fondate su anni di esperienza in cantiere, maestria artigianale e realizzazione attraverso OMAR GROUP S.r.l.",
+    heritageAlt: "Quattro veicoli aziendali OMAR GROUP S.r.l. parcheggiati lungo una strada.",
     timeline: [
       { year: "Anni 2000", title: "Italia — Radici europee", description: "L’esperienza italiana alla base di Mason&Arc prende forma e si sviluppa in Europa." },
       { year: "2024", title: "Egitto — Mason&Arc", description: "Un nuovo capitolo in Egitto, fondato sull’esperienza di OMAR GROUP S.r.l." },
@@ -144,7 +154,25 @@ export default function AboutPage() {
               {copy.storyTitle}
             </h2>
             <p data-about-reveal className="mt-9 max-w-2xl text-base font-light leading-8 text-neutral-600">{copy.story}</p>
-            <div className="mt-14 grid gap-0 border-t border-neutral-300 md:mt-20">
+          </div>
+          <figure data-about-reveal dir={locale === "ar" ? "rtl" : "ltr"} className="min-w-0 lg:col-span-2">
+            <div className="relative aspect-[1.7/1] overflow-hidden bg-neutral-200 sm:aspect-[2.15/1]">
+              <Image
+                src="https://d2ol7oe51mr4n9.cloudfront.net/user_3HDVjjdApfFlxvKkHr2XjkIPjln/2dc23c94-a5c7-4913-ba1a-2b58b3637289.jpg"
+                alt={copy.heritageAlt}
+                fill
+                unoptimized
+                sizes="(min-width: 1024px) calc(100vw - 128px), calc(100vw - 48px)"
+                className="object-cover object-[50%_35%]"
+              />
+            </div>
+            <figcaption className="mt-5 grid gap-3 border-b border-neutral-300 pb-6 lg:grid-cols-[.35fr_1.65fr] lg:gap-10">
+              <p className="text-sm font-medium leading-6 text-neutral-800">{copy.heritageTitle}</p>
+              <p className="max-w-2xl text-sm font-light leading-7 text-neutral-600">{copy.heritageCaption}</p>
+            </figcaption>
+          </figure>
+          <div className="min-w-0 lg:col-start-2">
+            <div className="mt-2 grid gap-0 border-t border-neutral-300 md:mt-4">
               {copy.timeline.map((item) => (
                 <div key={item.year} data-about-milestone className="relative grid grid-cols-[85px_minmax(0,1fr)] gap-x-5 gap-y-3 border-b border-transparent py-7 sm:grid-cols-[110px_minmax(0,1fr)] md:gap-x-8 md:py-9">
                   <span aria-hidden="true" data-about-row-line className={`pointer-events-none absolute -bottom-px inset-x-0 h-px bg-neutral-300 ${lineOrigin}`} />
