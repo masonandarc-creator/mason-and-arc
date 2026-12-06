@@ -1,3 +1,4 @@
+import { archiveSeeds, defaultCMS } from "@/lib/data/websiteProjectSeeds";
 import { query } from "@/lib/server/db";
 import { douglasProject } from "@/lib/data/douglasProject";
 import { norwegianPrimaProject } from "@/lib/data/norwegianPrimaProject";
@@ -9,7 +10,8 @@ export type LocalizedProjectCopy = { title: string; location: string; category: 
 export type LocalizedText = Record<WebsiteLocale, string>;
 export type WebsiteProjectSectionImage = { id: string; image_url: string; caption: LocalizedText; alt_text: LocalizedText; layout: "auto" | "landscape" | "portrait" | "drawing" | "full_bleed" };
 export type WebsiteProjectSection = { id: string; eyebrow: LocalizedText; title: LocalizedText; body: LocalizedText; hero_statement: LocalizedText; layout: "editorial" | "gallery" | "drawings" | "full_bleed"; is_visible: boolean; images: WebsiteProjectSectionImage[] };
-export type WebsiteProject = { id: string; slug: string; title: string; location: string; year: string; category: string; description: string; image_url: string; gallery: string[]; translations: Partial<Record<Exclude<WebsiteLocale, "en">, Partial<LocalizedProjectCopy>>>; content_sections: WebsiteProjectSection[]; published: boolean };
+export type WebsiteCMS = { managed: boolean; services: string[]; featured: boolean; card_title: LocalizedText; heritage: LocalizedText; facts: LocalizedText };
+export type WebsiteProject = { id: string; slug: string; title: string; location: string; year: string; category: string; description: string; image_url: string; gallery: string[]; translations: Partial<Record<Exclude<WebsiteLocale, "en">, Partial<LocalizedProjectCopy>>>; content_sections: WebsiteProjectSection[]; published: boolean; cms?: WebsiteCMS };
 
 const fields = "id,slug,title,location,year,category,description,image_url,gallery,translations,content_sections,published,updated_at";
 const cityEdgeDescription = "City Edge is an architectural design project in Fayoum City, Egypt, developed around a clear relationship between program, circulation, façade, and spatial experience. Mason & Arc also provided execution supervision at the client’s request.";
@@ -58,9 +60,10 @@ export function mapWebsiteProject(row: Record<string, unknown>, relationSections
   const id = String(row.id || ""); const updatedAt = row.updated_at;
   const slug = String(row.slug || "");
   const savedSections = relationSections?.length ? relationSections.map((raw) => ({ id: String(raw.id), eyebrow: localized(raw.eyebrow), title: localized(raw.title), body: localized(raw.description), hero_statement: localized(raw.hero_statement), layout: ["gallery", "drawings", "full_bleed"].includes(String(raw.layout)) ? String(raw.layout) as WebsiteProjectSection["layout"] : "editorial", is_visible: raw.is_visible !== false, images: Array.isArray(raw.images) ? (raw.images as Record<string, unknown>[]).map((image) => ({ id: String(image.id), image_url: publicImage(id, String(image.image_url || ""), updatedAt, `kind=section-image&id=${encodeURIComponent(String(image.id))}`), caption: localized(image.caption), alt_text: localized(image.alt_text), layout: ["landscape", "portrait", "drawing", "full_bleed"].includes(String(image.layout)) ? String(image.layout) as WebsiteProjectSectionImage["layout"] : "auto" })) : [] })) : legacySections(row);
-  const sections = slug === "city-edge" && useCanonicalPublicCopy
-    ? cityEdgeSections
-    : savedSections.length || slug !== "city-edge" ? savedSections : cityEdgeSections;
+  const storedCMS = (row.translations as { _cms?: WebsiteCMS } | null)?._cms;
+  const cms = storedCMS?.managed ? storedCMS : defaultCMS(slug);
+  useCanonicalPublicCopy = useCanonicalPublicCopy && !cms.managed;
+  const sections = slug === "city-edge" && !cms.managed && (useCanonicalPublicCopy || !savedSections.length) ? cityEdgeSections : savedSections;
   const savedTranslations = row.translations && typeof row.translations === "object" && !Array.isArray(row.translations) ? row.translations as WebsiteProject["translations"] : {};
   const translations = slug === "city-edge" && useCanonicalPublicCopy ? cityEdgeTranslations : savedTranslations;
   let cover = typeof row.image_url === "string" ? row.image_url : "";
@@ -77,7 +80,7 @@ export function mapWebsiteProject(row: Record<string, unknown>, relationSections
   const location = slug === "city-edge" && savedLocation === "Fayoum, Egypt" ? "Fayoum City, Egypt" : savedLocation;
   // City Edge public record uses its confirmed 2024 start date even if an older saved database row still says 2025.
   const year = slug === "city-edge" && useCanonicalPublicCopy ? "2024 — Ongoing" : String(row.year || "");
-  return { id, slug, title: String(row.title || ""), location, year, category: String(row.category || ""), description, image_url: publicImage(id, cover, updatedAt, "kind=cover"), gallery: strings(row.gallery).map((image, index) => publicImage(id, image, updatedAt, `kind=gallery&index=${index}`)), translations, content_sections: sections, published: Boolean(row.published) };
+  return { id, slug, title: String(row.title || ""), location, year, category: String(row.category || ""), description, image_url: publicImage(id, cover, updatedAt, "kind=cover"), gallery: strings(row.gallery).map((image, index) => publicImage(id, image, updatedAt, `kind=gallery&index=${index}`)), translations, content_sections: sections, published: Boolean(row.published), cms };
 }
 
 async function sectionRows(projectIds: string[]) {
@@ -86,7 +89,27 @@ async function sectionRows(projectIds: string[]) {
   const grouped = new Map<string, Record<string, unknown>[]>(); for (const row of result.rows) { const key = String(row.project_id); grouped.set(key, [...(grouped.get(key) || []), row]); } return grouped;
 }
 async function hydrate(rows: Record<string, unknown>[], useCanonicalPublicCopy = false) { const grouped = await sectionRows(rows.map((row) => String(row.id))); return rows.map((row) => mapWebsiteProject(row, grouped.get(String(row.id)), useCanonicalPublicCopy)); }
-export async function listPublishedWebsiteProjects() { if (!process.env.DATABASE_URL) return [...fallbackWebsiteProjects, douglasProject, norwegianPrimaProject, rinascenteProject]; const result = await query<Record<string, unknown>>(`SELECT ${fields} FROM website_projects WHERE published=true ORDER BY updated_at DESC`); const projects = await hydrate(result.rows, true); return [...projects.filter((project) => ![douglasProject.slug, norwegianPrimaProject.slug, rinascenteProject.slug].includes(project.slug)), douglasProject, norwegianPrimaProject, rinascenteProject]; }
-export async function getPublishedWebsiteProject(slug: string) { if (slug === rinascenteProject.slug) return rinascenteProject; if (slug === norwegianPrimaProject.slug) return norwegianPrimaProject; if (slug === douglasProject.slug) return douglasProject; if (!process.env.DATABASE_URL) return fallbackWebsiteProjects.find((project) => project.slug === slug) || null; const result = await query<Record<string, unknown>>(`SELECT ${fields} FROM website_projects WHERE slug=$1 AND published=true LIMIT 1`, [slug]); const projects = await hydrate(result.rows, true); return projects[0] || null; }
-export async function listAdminWebsiteProjects() { const result = await query<Record<string, unknown>>(`SELECT ${fields} FROM website_projects ORDER BY updated_at DESC`); return hydrate(result.rows); }
-export async function getAdminWebsiteProject(id: string) { const result = await query<Record<string, unknown>>(`SELECT ${fields} FROM website_projects WHERE id=$1 LIMIT 1`, [id]); const projects = await hydrate(result.rows); return projects[0] || null; }
+const legacyPublic = [archiveSeeds[0], douglasProject, norwegianPrimaProject, rinascenteProject].map(p=>({...p,cms:p.cms||defaultCMS(p.slug)}));
+export async function listPublishedWebsiteProjects() {
+ if (!process.env.DATABASE_URL) return [...fallbackWebsiteProjects,...legacyPublic];
+ const result=await query<Record<string,unknown>>(`SELECT ${fields} FROM website_projects ORDER BY updated_at DESC`);
+ const rows=await hydrate(result.rows,true);
+ const bySlug=new Map(rows.map(p=>[p.slug,p]));
+ const originals=legacyPublic.map(p=>bySlug.get(p.slug)||p).filter(p=>p.published);
+ return [...rows.filter(p=>p.published&&!legacyPublic.some(s=>s.slug===p.slug)),...originals];
+}
+export async function getPublishedWebsiteProject(slug:string) {
+ if (!process.env.DATABASE_URL) return [...fallbackWebsiteProjects,...legacyPublic].find(p=>p.slug===slug)||null;
+ const result=await query<Record<string,unknown>>(`SELECT ${fields} FROM website_projects WHERE slug=$1 LIMIT 1`,[slug]);
+ if(result.rows.length){const [p]=await hydrate(result.rows,true);return p.published?p:null;}
+ return legacyPublic.find(p=>p.slug===slug)||null;
+}
+export async function listAdminWebsiteProjects() {
+ const result=await query<Record<string,unknown>>(`SELECT ${fields} FROM website_projects ORDER BY updated_at DESC`);
+ const rows=await hydrate(result.rows,true);
+ return [...rows,...archiveSeeds.filter(s=>!rows.some(p=>p.slug===s.slug))];
+}
+export async function getAdminWebsiteProject(id:string) {
+ const result=await query<Record<string,unknown>>(`SELECT ${fields} FROM website_projects WHERE id=$1 LIMIT 1`,[id]);
+ return (await hydrate(result.rows,true))[0]||archiveSeeds.find(s=>s.id===id)||null;
+}

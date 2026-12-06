@@ -11,7 +11,7 @@ const heading = { en: "Selected work.", ar: "أعمال مختارة.", it: "Pro
 
 export default function Projects({ projects }: { projects: WebsiteProject[] }) {
   const { locale, copy } = useLocale();
-  const featured = featuredSlugs.flatMap(slug => projects.filter(project => project.slug === slug).slice(0, 1));
+  const featured = projects.filter(p=>p.cms?.managed?p.cms.featured:featuredSlugs.includes(p.slug)).sort((a,b)=>(featuredSlugs.indexOf(a.slug)+3)%3-(featuredSlugs.indexOf(b.slug)+3)%3);
   return (
     <section dir={locale === "ar" ? "rtl" : "ltr"} className="bg-[#f8f7f4] px-6 py-14 text-neutral-900 sm:px-8 md:px-10 md:py-20 lg:px-16">
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-neutral-300 pt-6">
@@ -30,7 +30,7 @@ export default function Projects({ projects }: { projects: WebsiteProject[] }) {
                   </div>
                   <div className="mt-4 flex items-start justify-between gap-4">
                     <div className="min-w-0">
-                      <h3 className="text-[clamp(1.4rem,2.5vw,2.25rem)] font-light leading-tight tracking-[-.025em]">{translated.title}</h3>
+                      <h3 className="text-[clamp(1.4rem,2.5vw,2.25rem)] font-light leading-tight tracking-[-.025em]">{project.cms?.card_title[locale] || translated.title}</h3>
                       <p className="mt-2 text-xs leading-5 text-neutral-500">{translated.location}</p>
                     </div>
                     <span aria-hidden="true" className="text-lg text-neutral-500">↗</span>

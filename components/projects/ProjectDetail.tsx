@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import ManagedProjectDetail from "./ManagedProjectDetail";
 import CityEdgeCaseStudy from "./CityEdgeCaseStudy";
 import DouglasCaseStudy from "./DouglasCaseStudy";
 import NorwegianPrimaCaseStudy from "./NorwegianPrimaCaseStudy";
@@ -23,6 +24,7 @@ function SectionImages({ images, title, locale, layout }: { images: WebsiteProje
 }
 
 export default function ProjectDetail({ project }: { project: WebsiteProject }) {
+  if (project.cms?.managed) return <ManagedProjectDetail project={project} />;
   if (project.slug === "rinascente-rooftop-terrazza") return <RinascenteCaseStudy project={project} />;
   if (project.slug === "norwegian-prima") return <NorwegianPrimaCaseStudy project={project} />;
   if (project.slug === "douglas-via-torino") return <DouglasCaseStudy project={project} />;

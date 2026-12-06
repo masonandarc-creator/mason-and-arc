@@ -10,7 +10,11 @@ type ProjectCopy = { title: string; location: string; category: string; descript
 type LocalizedText = Record<EditorLanguage, string>;
 type SectionImage = { id: string; image_url: string; caption: LocalizedText; alt_text: LocalizedText; layout: "auto" | "landscape" | "portrait" | "drawing" | "full_bleed" };
 type ContentSection = { id: string; eyebrow: LocalizedText; title: LocalizedText; body: LocalizedText; hero_statement: LocalizedText; is_visible: boolean; layout: "editorial" | "gallery" | "drawings" | "full_bleed"; images: SectionImage[] };
+type CMS = {managed:boolean;featured:boolean;services:string[];card_title:LocalizedText;heritage:LocalizedText;facts:LocalizedText};
+const blankCMS=():CMS=>({managed:false,featured:false,services:[],card_title:{en:"",ar:"",it:""},heritage:{en:"",ar:"",it:""},facts:{en:"",ar:"",it:""}});
+const serviceOptions=[["architecture-interiors","Architecture & Interiors"],["branding-creative-direction","Branding & Creative Direction"],["visualization-communication","Visualization & Communication"],["digital-experiences","Digital Experiences"]];
 type WebsiteProject = ProjectCopy & {
+  cms:CMS;
   id: string;
   slug: string;
   year: string;
@@ -61,6 +65,7 @@ const publishingChecklist = [
 
 const blankProject = (): WebsiteProject => ({
   id: "",
+  cms:blankCMS(),
   slug: "",
   title: "",
   location: "",
@@ -82,6 +87,7 @@ function normalizedProject(value: WebsiteProject): WebsiteProject {
   const translations = value.translations || { ar: emptyCopy(), it: emptyCopy() };
   return {
     ...value,
+    cms:{...blankCMS(),...value.cms},
     gallery: Array.isArray(value.gallery) ? value.gallery : [],
     translations: {
       ar: { ...emptyCopy(), ...(translations.ar || {}) },
@@ -164,7 +170,7 @@ export default function WebsiteProjectsPage() {
     setProject((current) => {
       if (language === "en") {
         const next = { ...current, [key]: value };
-        if (key === "title" && (!current.slug || current.slug === slugFromTitle(current.title))) next.slug = slugFromTitle(value);
+        if (key === "title" && (!current.id && (!current.slug || current.slug === slugFromTitle(current.title)))) next.slug = slugFromTitle(value);
         return next;
       }
       return { ...current, translations: { ...current.translations, [language]: { ...current.translations[language], [key]: value } } };
@@ -216,7 +222,7 @@ export default function WebsiteProjectsPage() {
     const files = Array.from(event.target.files || []);
     event.target.value = "";
     if (!files.length) return;
-    if (project.gallery.length + files.length > 12) return setError("A project can have up to 12 gallery images.");
+    if (project.gallery.length + files.length > 100) return setError("A project can have up to 100 gallery images.");
     try {
       setError("");
       const images = await optimizeFiles(files, 2000, 0.82);
@@ -285,7 +291,7 @@ export default function WebsiteProjectsPage() {
   }
 
   async function removeProject() {
-    if (!project.id || !window.confirm(`Delete “${project.title}” from the website? This cannot be undone.`)) return;
+    if (!project.id || !window.confirm(`Remove “${project.title}” from the public website? Archive projects will be unpublished.`)) return;
     setSaving(true);
     setError("");
     try {
@@ -365,10 +371,16 @@ export default function WebsiteProjectsPage() {
           </div>
 
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
-            <Field label="Public URL"><div className="flex overflow-hidden rounded-xl border border-white/15 bg-black/20"><span className="border-r border-white/10 px-3 py-3 text-xs text-white/35">/projects/</span><input className="min-w-0 flex-1 border-0 bg-transparent px-3 text-sm text-white outline-none" value={project.slug} onChange={(event) => updateField("slug", slugFromTitle(event.target.value))} placeholder="city-edge" /></div></Field>
+            <Field label="Public URL"><div className="flex overflow-hidden rounded-xl border border-white/15 bg-black/20"><span className="border-r border-white/10 px-3 py-3 text-xs text-white/35">/projects/</span><input className="min-w-0 flex-1 border-0 bg-transparent px-3 text-sm text-white outline-none" value={project.slug} readOnly={Boolean(project.id)} onChange={(event) => updateField("slug", slugFromTitle(event.target.value))} placeholder="city-edge" /></div></Field>
             <Field label="Year / status"><input className={inputClass} value={project.year} onChange={(event) => updateField("year", event.target.value)} placeholder="2026 — Ongoing" /></Field>
           </div>
 
+          <section className="mt-7 border-t border-white/10 pt-6 space-y-4">
+            <h3 className="text-sm font-semibold">Portfolio settings</h3>
+            <div className="grid gap-3 sm:grid-cols-2">{serviceOptions.map(([id,label])=><label key={id} className="flex items-center gap-2 text-sm"><input type="checkbox" checked={project.cms.services.includes(id)} onChange={e=>updateField("cms",{...project.cms,services:e.target.checked?[...project.cms.services,id]:project.cms.services.filter(s=>s!==id)})}/>{label}</label>)}</div>
+            <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={project.cms.featured} onChange={e=>updateField("cms",{...project.cms,featured:e.target.checked})}/>Show on homepage</label>
+            {(["card_title","heritage","facts"] as const).map(key=><Field key={key} label={(key==="card_title"?"Short card title":key==="heritage"?"Intro / heritage line":"Extra project facts — one Label | Value per line")+" · "+language.toUpperCase()}>{key==="facts"?<textarea rows={5} dir={language==="ar"?"rtl":"ltr"} className={inputClass} value={project.cms[key][language]} onChange={e=>updateField("cms",{...project.cms,[key]:{...project.cms[key],[language]:e.target.value}})}/>:<input className={inputClass} dir={language==="ar"?"rtl":"ltr"} value={project.cms[key][language]} onChange={e=>updateField("cms",{...project.cms,[key]:{...project.cms[key],[language]:e.target.value}})}/>}</Field>)}
+          </section>
           <section className="mt-7 border-t border-white/10 pt-6">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-3"><div><h3 className="text-sm font-semibold">Cover image *</h3><p className="mt-1 text-xs text-white/40">Used on every public card and project hero. Uploads are optimized before saving.</p></div><label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/15 px-3 py-2 text-xs transition hover:bg-white/10"><ImagePlus size={14} /> Upload cover<input type="file" accept="image/png,image/jpeg,image/webp" onChange={uploadCover} className="hidden" /></label></div>
             {project.image_url ? <img src={project.image_url} alt="Cover preview" className="h-64 w-full rounded-xl border border-white/10 object-cover" /> : <div className="flex h-48 items-center justify-center rounded-xl border border-dashed border-white/20 text-sm text-white/35">Upload a cover image to continue</div>}
@@ -387,7 +399,7 @@ export default function WebsiteProjectsPage() {
           </section>
 
           <section className="mt-7 border-t border-white/10 pt-6">
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-3"><div><h3 className="text-sm font-semibold">Documentation gallery</h3><p className="mt-1 text-xs text-white/40">Final image sequence at the end of the project page — up to 12 photos.</p></div><label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/15 px-3 py-2 text-xs transition hover:bg-white/10"><ImagePlus size={14} /> Add photos<input type="file" multiple accept="image/png,image/jpeg,image/webp" onChange={uploadGallery} className="hidden" /></label></div>
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-3"><div><h3 className="text-sm font-semibold">Documentation gallery</h3><p className="mt-1 text-xs text-white/40">Final image sequence at the end of the project page — up to 100 photos.</p></div><label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/15 px-3 py-2 text-xs transition hover:bg-white/10"><ImagePlus size={14} /> Add photos<input type="file" multiple accept="image/png,image/jpeg,image/webp" onChange={uploadGallery} className="hidden" /></label></div>
             {project.gallery.length > 0 ? <ImageGrid images={project.gallery} onRemove={(index) => updateField("gallery", project.gallery.filter((_, itemIndex) => itemIndex !== index))} /> : <p className="rounded-xl border border-dashed border-white/15 px-4 py-6 text-sm text-white/35">No gallery photos added.</p>}
           </section>
 

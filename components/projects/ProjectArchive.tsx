@@ -26,6 +26,7 @@ const filterCopy = {
 } as const;
 
 function servicesFor(project: WebsiteProject): readonly ServiceSlug[] {
+  if (project.cms?.managed) return project.cms.services.filter((s): s is ServiceSlug => serviceSlugs.some(key=>key===s));
   if (projectServices[project.slug]) return projectServices[project.slug];
   const category = project.category.toLowerCase();
   return serviceSlugs.filter(service => {
@@ -43,9 +44,9 @@ export default function ProjectArchive({ projects, canEdit }: { projects: Websit
   const [active, setActive] = useState<ProjectFilter>("all");
   const t = filterCopy[locale];
   const filters: { key: ProjectFilter; label: string }[] = [{ key: "all", label: t.all }, ...serviceSlugs.map((key, i) => ({ key, label: servicesContent[locale].services[i].title }))];
-  const archiveProjects = projects.filter(project => project.slug !== "nova-hills-prime");
+  const archiveProjects = projects.filter(project => project.slug !== "nova-hills-prime" || project.cms?.managed);
   const visible = archiveProjects.map((project, index) => ({ project, index })).filter(({ project }) => active === "all" || servicesFor(project).includes(active));
-  const showNova = active === "all" || projectServices["nova-hills-prime"].includes(active);
+  const showNova = projects.some(p=>p.slug==="nova-hills-prime"&&!p.cms?.managed) && (active === "all" || projectServices["nova-hills-prime"].includes(active));
   const count = visible.length + (showNova ? 1 : 0);
 
   return (
@@ -78,12 +79,12 @@ export default function ProjectArchive({ projects, canEdit }: { projects: Websit
                 <span>{String(index + 2).padStart(2, "0")} · {translated.location}</span><span>{localizedYear(project.year, locale)}</span>
               </div>
               <div className="relative h-[58vh] min-h-[380px] overflow-hidden bg-neutral-200 md:h-[72vh]">
-                <Image src={project.image_url} alt={translated.title} fill unoptimized={["douglas-via-torino", "norwegian-prima", "rinascente-rooftop-terrazza"].includes(project.slug)} priority={index === 0} sizes="100vw" className="object-cover transition-transform duration-[1400ms] group-hover:scale-[1.035]" />
+                <Image src={project.image_url} alt={translated.title} fill unoptimized priority={index === 0} sizes="100vw" className="object-cover transition-transform duration-[1400ms] group-hover:scale-[1.035]" />
               </div>
               <div className="mt-7 flex items-end justify-between gap-6">
                 <div>
                   <span className="mb-3 block text-[8px] uppercase tracking-[.3em] text-neutral-400">{translated.category}</span>
-                  <h2 className={`font-light leading-[.9] tracking-[-.05em] transition-transform duration-700 group-hover:translate-x-2 ${locale === "ar" ? "text-[40px] sm:text-[52px] md:text-[66px] lg:text-[80px]" : "text-[46px] sm:text-[58px] md:text-[76px] lg:text-[94px]"}`}>{project.slug === "rinascente-rooftop-terrazza" ? (locale === "ar" ? "روفتوب تيرازا" : "Rooftop Terrazza") : translated.title}</h2>
+                  <h2 className={`font-light leading-[.9] tracking-[-.05em] transition-transform duration-700 group-hover:translate-x-2 ${locale === "ar" ? "text-[40px] sm:text-[52px] md:text-[66px] lg:text-[80px]" : "text-[46px] sm:text-[58px] md:text-[76px] lg:text-[94px]"}`}>{project.cms?.managed ? (project.cms.card_title[locale] || translated.title) : project.slug === "rinascente-rooftop-terrazza" ? (locale === "ar" ? "روفتوب تيرازا" : "Rooftop Terrazza") : translated.title}</h2>
                 </div>
                 <span className="hidden pb-2 text-[9px] uppercase tracking-[.3em] text-neutral-400 md:block">{copy.viewProject} ↗</span>
               </div>
