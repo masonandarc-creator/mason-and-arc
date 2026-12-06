@@ -335,7 +335,7 @@ export default function Projects({ projects }: { projects: WebsiteProject[] }) {
                         lg:text-[92px]
                       "
                     >
-                      {translated.title}
+                      {project.slug === "rinascente-rooftop-terrazza" ? (locale === "ar" ? "روفتوب تيرازا" : "Rooftop Terrazza") : translated.title}
                     </h3>
                   </div>
 

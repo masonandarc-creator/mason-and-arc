@@ -83,7 +83,7 @@ export default function ProjectArchive({ projects, canEdit }: { projects: Websit
               <div className="mt-7 flex items-end justify-between gap-6">
                 <div>
                   <span className="mb-3 block text-[8px] uppercase tracking-[.3em] text-neutral-400">{translated.category}</span>
-                  <h2 className={`font-light leading-[.9] tracking-[-.05em] transition-transform duration-700 group-hover:translate-x-2 ${locale === "ar" ? "text-[40px] sm:text-[52px] md:text-[66px] lg:text-[80px]" : "text-[46px] sm:text-[58px] md:text-[76px] lg:text-[94px]"}`}>{translated.title}</h2>
+                  <h2 className={`font-light leading-[.9] tracking-[-.05em] transition-transform duration-700 group-hover:translate-x-2 ${locale === "ar" ? "text-[40px] sm:text-[52px] md:text-[66px] lg:text-[80px]" : "text-[46px] sm:text-[58px] md:text-[76px] lg:text-[94px]"}`}>{project.slug === "rinascente-rooftop-terrazza" ? (locale === "ar" ? "روفتوب تيرازا" : "Rooftop Terrazza") : translated.title}</h2>
                 </div>
                 <span className="hidden pb-2 text-[9px] uppercase tracking-[.3em] text-neutral-400 md:block">{copy.viewProject} ↗</span>
               </div>
