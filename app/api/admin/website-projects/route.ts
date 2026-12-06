@@ -189,7 +189,7 @@ export async function DELETE(request: Request) {
       const row=await client.query<{slug:string}>("SELECT slug FROM website_projects WHERE id=$1 FOR UPDATE",[id]);
       const seed=archiveSeeds.find(p=>p.id===id||p.slug===row.rows[0]?.slug);
       if(seed){
-        if(row.rows.length)await client.query("UPDATE website_projects SET published=false,translations=jsonb_set(COALESCE(translations,\'{}\'::jsonb),\'{_cms}\',COALESCE(translations->\'_cms\',\'{}\'::jsonb)||\'{"managed":true}\'::jsonb),updated_at=NOW() WHERE id=$1",[id]);
+        if(row.rows.length)await client.query(`UPDATE website_projects SET published=false,translations=jsonb_set(COALESCE(translations,'{}'::jsonb),'{_cms}',COALESCE(translations->'_cms','{}'::jsonb)||$2::jsonb),updated_at=NOW() WHERE id=$1`,[id,JSON.stringify({managed:true})]);
         else{
           const sections=contentSections(seed.content_sections);
           await client.query(`INSERT INTO website_projects(id,slug,title,location,year,category,description,image_url,gallery,translations,content_sections,published) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,false)`,[seed.id,seed.slug,seed.title,seed.location,seed.year,seed.category,seed.description,seed.image_url,JSON.stringify(seed.gallery),JSON.stringify({...seed.translations,_cms:{...seed.cms,managed:true}}),JSON.stringify(legacySections(sections))]);
