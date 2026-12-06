@@ -134,7 +134,7 @@ export const rinascenteProject: WebsiteProject = {
   "location": "Piazza Fiume, Rome, Italy",
   "year": "2022",
   "category": "Hospitality · Interior Fit-out",
-  "description": "From our Italian project archives. A rooftop hospitality space overlooking Rome, where natural light, material warmth and greenery define the interior atmosphere. Our Italian team contributed to selected interior fit-out and finishing works as a subcontractor in February 2022.",
+  "description": "From our Italian project archives. A rooftop hospitality space overlooking Rome, where natural light, material warmth and greenery define the interior atmosphere. OMAR GROUP S.r.l. carried out selected interior fit-out and finishing works as a subcontractor in February 2022.",
   "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HDVjjdApfFlxvKkHr2XjkIPjln/a91714e2-c0a4-4138-aca1-4eb92cae9aaf.webp",
   "gallery": [
     "https://d2ol7oe51mr4n9.cloudfront.net/user_3HDVjjdApfFlxvKkHr2XjkIPjln/4ba9b245-fa59-4000-a184-80314ff07903.webp",
@@ -156,13 +156,13 @@ export const rinascenteProject: WebsiteProject = {
       "title": "ريناشينتي — تراس السطح، روما",
       "location": "بيازا فيومي، روما، إيطاليا",
       "category": "الضيافة · التنفيذ الداخلي",
-      "description": "من أرشيف مشروعاتنا الإيطالية. مساحة ضيافة على السطح تطل على روما، تجمع بين الإضاءة الطبيعية ودفء الخامات والنباتات. ساهم فريقنا الإيطالي في أعمال مختارة من التنفيذ والتشطيبات الداخلية كمقاول من الباطن في فبراير ٢٠٢٢."
+      "description": "من أرشيف مشروعاتنا الإيطالية. مساحة ضيافة على السطح تطل على روما، تجمع بين الإضاءة الطبيعية ودفء الخامات والنباتات. نفّذت OMAR GROUP S.r.l. أعمالًا مختارة من التنفيذ والتشطيبات الداخلية كمقاول من الباطن في فبراير ٢٠٢٢."
     },
     "it": {
       "title": "Rinascente — Rooftop Terrazza, Roma",
       "location": "Piazza Fiume, Roma, Italia",
       "category": "Ospitalità · Fit-out interni",
-      "description": "Dal nostro archivio italiano. Uno spazio dedicato all’ospitalità sulla terrazza di Roma, caratterizzato dalla luce naturale, dal calore dei materiali e dal verde. Il nostro team italiano ha contribuito a lavori selezionati di fit-out e finiture interne in subappalto nel febbraio 2022."
+      "description": "Dal nostro archivio italiano. Uno spazio dedicato all’ospitalità sulla terrazza di Roma, caratterizzato dalla luce naturale, dal calore dei materiali e dal verde. OMAR GROUP S.r.l. ha eseguito lavori selezionati di fit-out e finiture interne in subappalto nel febbraio 2022."
     }
   },
   "content_sections": [],

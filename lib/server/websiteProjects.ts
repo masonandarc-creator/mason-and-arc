@@ -65,7 +65,7 @@ export function mapWebsiteProject(row: Record<string, unknown>, relationSections
   useCanonicalPublicCopy = useCanonicalPublicCopy && !cms.managed;
   const sections = slug === "city-edge" && !cms.managed && (useCanonicalPublicCopy || !savedSections.length) ? cityEdgeSections : savedSections;
   const savedTranslations = row.translations && typeof row.translations === "object" && !Array.isArray(row.translations) ? row.translations as WebsiteProject["translations"] : {};
-  const translations = slug === "city-edge" && useCanonicalPublicCopy ? cityEdgeTranslations : savedTranslations;
+  let translations = slug === "city-edge" && useCanonicalPublicCopy ? cityEdgeTranslations : savedTranslations;
   let cover = typeof row.image_url === "string" ? row.image_url : "";
   // Recover the City Edge cover from the checked-in public asset if an older
   // admin save replaced its original payload with its own public proxy URL.
@@ -73,9 +73,25 @@ export function mapWebsiteProject(row: Record<string, unknown>, relationSections
     cover = "/images/projects/city-edge/city-edge-exterior-wip.jpeg";
   }
   const savedDescription = String(row.description || "");
-  const description = slug === "city-edge" && useCanonicalPublicCopy
+  let description = slug === "city-edge" && useCanonicalPublicCopy
     ? cityEdgeDescription
     : savedDescription;
+  // Upgrade only the original archive wording in existing CMS records. Leave
+  // all independently edited titles, images, facts, sections and custom copy intact.
+  if (slug === "rinascente-rooftop-terrazza") {
+    const oldCopy = [["Our Italian team contributed to selected interior fit-out and finishing works as a subcontractor in February 2022.","OMAR GROUP S.r.l. carried out selected interior fit-out and finishing works as a subcontractor in February 2022."],["ساهم فريقنا الإيطالي في أعمال مختارة من التنفيذ والتشطيبات الداخلية كمقاول من الباطن في فبراير ٢٠٢٢.","نفّذت OMAR GROUP S.r.l. أعمالًا مختارة من التنفيذ والتشطيبات الداخلية كمقاول من الباطن في فبراير ٢٠٢٢."],["Il nostro team italiano ha contribuito a lavori selezionati di fit-out e finiture interne in subappalto nel febbraio 2022.","OMAR GROUP S.r.l. ha eseguito lavori selezionati di fit-out e finiture interne in subappalto nel febbraio 2022."]];
+    description = description.replace(oldCopy[0][0], oldCopy[0][1]);
+    translations = {...translations};
+    for (const [locale, index] of [["ar", 1], ["it", 2]] as const) {
+      const current = translations[locale];
+      if (current?.description) translations[locale] = {...current, description: current.description.replace(oldCopy[index][0], oldCopy[index][1])};
+    }
+    const heritage = [["Italian execution heritage","Italian execution heritage · OMAR GROUP S.r.l."],["إرثنا الإيطالي في التنفيذ","إرثنا الإيطالي في التنفيذ · OMAR GROUP S.r.l."],["Esperienza italiana nella realizzazione","Esperienza italiana nella realizzazione · OMAR GROUP S.r.l."]];
+    cms.heritage = {...cms.heritage};
+    for (const [locale, index] of [["en", 0], ["ar", 1], ["it", 2]] as const) {
+      if (cms.heritage[locale] === heritage[index][0]) cms.heritage[locale] = heritage[index][1];
+    }
+  }
   const savedLocation = String(row.location || "");
   const location = slug === "city-edge" && savedLocation === "Fayoum, Egypt" ? "Fayoum City, Egypt" : savedLocation;
   // City Edge public record uses its confirmed 2024 start date even if an older saved database row still says 2025.

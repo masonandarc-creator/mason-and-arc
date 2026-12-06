@@ -127,7 +127,7 @@ const rina = {
   "en": {
     "back": "All projects",
     "archive": "From our project archives.",
-    "heritage": "Italian execution heritage",
+    "heritage": "Italian execution heritage · OMAR GROUP S.r.l.",
     "location": "Location",
     "sector": "Sector",
     "scope": "Scope",
@@ -142,7 +142,7 @@ const rina = {
   "ar": {
     "back": "كل المشروعات",
     "archive": "من أرشيف مشروعاتنا.",
-    "heritage": "إرثنا الإيطالي في التنفيذ",
+    "heritage": "إرثنا الإيطالي في التنفيذ · OMAR GROUP S.r.l.",
     "location": "الموقع",
     "sector": "القطاع",
     "scope": "نطاق العمل",
@@ -157,7 +157,7 @@ const rina = {
   "it": {
     "back": "Tutti i progetti",
     "archive": "Dal nostro archivio progetti.",
-    "heritage": "Esperienza italiana nella realizzazione",
+    "heritage": "Esperienza italiana nella realizzazione · OMAR GROUP S.r.l.",
     "location": "Località",
     "sector": "Settore",
     "scope": "Ambito dei lavori",
